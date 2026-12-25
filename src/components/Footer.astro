@@ -1,0 +1,32 @@
+---
+import { metin, yollar, sayfalar } from '../i18n';
+import Logo from './Logo.astro';
+const { dil } = Astro.props;
+const t = metin[dil];
+---
+<footer class="alt">
+  <div class="kap izgara">
+    <div class="sol"><Logo ad={t.genel.marka} /><p>{t.genel.footerSlogan}</p></div>
+    <nav aria-label={t.genel.sayfalar}>
+      <ul>{sayfalar.map((s) => <li><a href={yollar[s][dil]}>{t.nav[s]}</a></li>)}</ul>
+    </nav>
+    <p class="not">{t.genel.not}</p>
+    <p class="telif">{t.genel.telif}. {t.genel.fotolar}</p>
+  </div>
+</footer>
+<style>
+  .alt { background: var(--murekkep); color: var(--beyaz); padding-block: var(--b8) var(--b4); }
+  .izgara { display: grid; gap: var(--b4) var(--aralik); }
+  .sol p { font: var(--h3); margin: var(--b2) 0 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+  li a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .not, .telif { font: var(--kucuk); color: #c5cee2; margin: 0; }
+  @media (min-width: 48rem) {
+    .izgara { grid-template-columns: repeat(12, 1fr); }
+    .sol { grid-column: 1 / 6; }
+    nav { grid-column: 7 / 9; min-width: 9rem; }
+    .not { grid-column: 9 / 13; }
+    .telif { grid-column: 1 / -1; border-top: 1px solid #3a4867; padding-top: var(--b3); }
+  }
+</style>

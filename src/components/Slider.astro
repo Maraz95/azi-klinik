@@ -1,0 +1,71 @@
+---
+// Hero slaytı. Sekmeler diş renk skalası gibi durur: seçili ton yukarı kalkar.
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import { metin, yollar } from '../i18n';
+import f1 from '../assets/tablet-plan.jpg';
+import f2 from '../assets/seffaf-plak.jpg';
+import f3 from '../assets/klinik-odasi.jpg';
+const { dil } = Astro.props;
+const t = metin[dil].home;
+const slaytlar = [
+  { b: t.s1b, m: t.s1m, l: t.s1l, k: t.s1k, a: t.s1a, f: f1, y: yollar.smart[dil] },
+  { b: t.s2b, m: t.s2m, l: t.s2l, k: t.s2k, a: t.s2a, f: f2, y: yollar.aligners[dil] },
+  { b: t.s3b, m: t.s3m, l: t.s3l, k: t.s3k, a: t.s3a, f: f3, y: yollar.contact[dil] },
+];
+---
+<section class="hero kap" aria-label={t.slaytEtiket} data-slayt>
+  <div class="sahne">
+    {slaytlar.map((s, i) => {
+      const H = i ? 'h2' : 'h1';
+      return (
+        <div class:list={['slayt', { secili: !i }]} id={`slayt-${i + 1}`} inert={i > 0}>
+          <div class="yazi">
+            <H class="baslik">{s.b}</H>
+            <p>{s.m}</p>
+            <Button href={s.y}>{s.l}</Button>
+          </div>
+          <Image src={s.f} alt={s.a} class="foto" widths={[400, 640, 900, 1200]} sizes="(min-width: 80rem) 690px, (min-width: 64rem) 56vw, 94vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} quality={62} />
+        </div>
+      );
+    })}
+  </div>
+  <div class="skala" role="group" aria-label={t.slaytSec}>
+    {slaytlar.map((s, i) => (
+      <button type="button" aria-pressed={i ? 'false' : 'true'} aria-controls={`slayt-${i + 1}`}>{s.k}</button>
+    ))}
+  </div>
+</section>
+<style>
+  .hero { padding-block: var(--b3) 0; }
+  .sahne { display: grid; }
+  .slayt { grid-area: 1 / 1; display: grid; gap: var(--b3); align-content: start; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
+  .slayt.secili { visibility: visible; opacity: 1; }
+  .slayt .foto { aspect-ratio: 4 / 3; clip-path: inset(0 0 100% 0 round var(--kose)); transition: clip-path .7s var(--yumusak); }
+  .slayt.secili .foto { clip-path: inset(0 0 0 0 round var(--kose)); }
+  .baslik { font: var(--h1); margin: 0; }
+  .yazi p { margin: var(--b2) 0 var(--b3); max-width: 44ch; }
+  .skala { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--b1); margin-top: var(--b3); }
+  .skala button { min-height: 4rem; padding: .5rem; border: 0; border-radius: var(--kose-dis); background: var(--ton); color: var(--murekkep); font: 600 .9375rem/1.25 var(--font-govde); cursor: pointer; transition: background-color .25s, color .25s, transform .4s var(--yumusak); }
+  .skala button:nth-child(1) { --ton: var(--skala-1); } .skala button:nth-child(2) { --ton: var(--skala-2); } .skala button:nth-child(3) { --ton: var(--skala-3); }
+  .skala button:hover { transform: translateY(.25rem); }
+  .skala button[aria-pressed='true'] { background: var(--murekkep); color: var(--beyaz); transform: translateY(.5rem); }
+  @media (min-width: 48rem) { .skala button { font-size: 1.0625rem; } .slayt .foto { aspect-ratio: 16 / 9; } }
+  @media (min-width: 64rem) {
+    .hero { padding-top: var(--b6); }
+    .slayt { grid-template-columns: repeat(12, 1fr); gap: var(--aralik); align-items: center; }
+    .yazi { grid-column: 1 / 6; } .slayt .foto { grid-column: 6 / 13; aspect-ratio: 690 / 500; }
+    .skala { grid-template-columns: repeat(12, 1fr); gap: var(--aralik); margin-top: var(--aralik); }
+    .skala button { grid-column: span 4; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slayt]').forEach((kok) => {
+    const s = [...kok.querySelectorAll<HTMLElement>('.slayt')];
+    const d = [...kok.querySelectorAll<HTMLButtonElement>('.skala button')];
+    d.forEach((b, i) => b.addEventListener('click', () => {
+      s.forEach((x, n) => { x.classList.toggle('secili', n === i); x.inert = n !== i; });
+      d.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i)));
+    }));
+  });
+</script>

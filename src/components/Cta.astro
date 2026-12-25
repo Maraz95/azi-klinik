@@ -1,0 +1,17 @@
+---
+import { metin, yollar } from '../i18n';
+import Button from './Button.astro';
+const { dil, baslik, yazi } = Astro.props;
+---
+<section class="cta">
+  <div class="kap ic">
+    <div><h2>{baslik}</h2><p>{yazi}</p></div>
+    <Button href={yollar.contact[dil]} tur="acik">{metin[dil].genel.randevu}</Button>
+  </div>
+</section>
+<style>
+  .cta { background: var(--kobalt); color: var(--beyaz); padding-block: var(--b8); }
+  .ic { display: grid; gap: var(--b3); justify-items: start; }
+  h2, p { margin: 0; } p { margin-top: var(--b1); max-width: 52ch; }
+  @media (min-width: 64rem) { .ic { grid-template-columns: 1fr auto; align-items: center; } }
+</style>

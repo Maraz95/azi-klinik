@@ -1,0 +1,81 @@
+---
+import { metin, yollar, sayfalar } from '../i18n';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import LangSwitch from './LangSwitch.astro';
+const { dil, sayfa } = Astro.props;
+const t = metin[dil];
+---
+<header class="ust">
+  <div class="kap ic">
+    <a href={yollar.home[dil]} class="marka" aria-label={`${t.genel.markaUzun}, ${t.nav.home}`}><Logo ad={t.genel.marka} /></a>
+    <button class="ham" type="button" aria-expanded="false" aria-controls="menu" data-ac={t.genel.menu} data-kapat={t.genel.menuKapat}>
+      <span class="ham-yazi">{t.genel.menu}</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="c1" d="M4 8h16"/><path class="c2" d="M4 16h16"/></svg>
+    </button>
+    <div class="menu" id="menu">
+      <nav aria-label={t.genel.anaMenu}>
+        <ul>
+          {sayfalar.map((s) => (
+            <li><a href={yollar[s][dil]} aria-current={s === sayfa ? 'page' : undefined}>{t.nav[s]}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="yan">
+        <LangSwitch dil={dil} sayfa={sayfa} />
+        <Button href={yollar.contact[dil]}>{t.genel.randevu}</Button>
+      </div>
+    </div>
+  </div>
+</header>
+<style>
+  .ust { position: sticky; top: 0; z-index: 10; background: var(--mine); border-bottom: 1px solid var(--cizgi); }
+  .ic { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; }
+  .marka { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--murekkep); text-decoration: none; }
+  .ham { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 0 .5rem .75rem; background: none; border: 0; color: inherit; font: var(--buton); cursor: pointer; }
+  .ham path { transition: transform .3s var(--yumusak); transform-origin: center; }
+  .ham[aria-expanded='true'] .c1 { transform: translateY(4px) rotate(45deg); }
+  .ham[aria-expanded='true'] .c2 { transform: translateY(-4px) rotate(-45deg); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  nav a { color: inherit; text-decoration: none; }
+  @media (max-width: 63.99rem) {
+    .menu { position: fixed; inset: 4.5rem 0 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--b4); padding: var(--b3) var(--kenar) var(--b4); background: var(--murekkep); color: var(--beyaz); overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-.75rem); transition: opacity .25s, transform .35s var(--yumusak), visibility .25s; }
+    .menu.acik { visibility: visible; opacity: 1; transform: none; }
+    nav a { display: flex; align-items: center; min-height: 4rem; font: var(--h2); border-bottom: 1px solid #3a4867; }
+    nav a[aria-current] { color: var(--skala-2); }
+    nav a[aria-current]::after { content: ''; width: 1rem; height: 1.375rem; margin-left: auto; border-radius: .1875rem .1875rem .5rem .5rem; background: var(--skala-2); }
+    .yan { display: grid; gap: var(--b2); }
+    .yan :global(.dil) { justify-self: start; padding-inline: 0; }
+  }
+  @media (min-width: 64rem) {
+    .ham { display: none; }
+    nav a, .yan :global(.dil) { color: var(--murekkep); }
+    .menu, .yan, ul { display: flex; align-items: center; }
+    .menu { flex: 1; justify-content: space-between; padding-left: var(--b8); }
+    .yan { gap: var(--b1); }
+    ul { gap: var(--b1); }
+    nav a { display: flex; align-items: center; min-height: 4.5rem; padding-inline: .875rem; font: 500 1rem/1.5 var(--font-govde); box-shadow: inset 0 0 0 var(--kobalt); transition: box-shadow .2s; }
+    nav a:hover { box-shadow: inset 0 -3px 0 var(--skala-3); }
+    nav a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--kobalt); }
+  }
+</style>
+<script>
+  const dugme = document.querySelector<HTMLButtonElement>('.ham')!;
+  const menu = document.getElementById('menu')!;
+  const arka = document.querySelectorAll<HTMLElement>('main, .alt, .atla, .marka');
+  const yazi = dugme.querySelector('.ham-yazi')!;
+  const genis = matchMedia('(min-width: 64rem)');
+  function ayarla(acik: boolean, odak = false) {
+    dugme.setAttribute('aria-expanded', String(acik));
+    yazi.textContent = (acik ? dugme.dataset.kapat : dugme.dataset.ac)!;
+    menu.classList.toggle('acik', acik);
+    document.documentElement.style.overflow = acik ? 'hidden' : '';
+    arka.forEach((e) => (e.inert = acik)); // odak menünün içinde kalır
+    if (odak) dugme.focus();
+  }
+  dugme.addEventListener('click', () => ayarla(dugme.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dugme.getAttribute('aria-expanded') === 'true') ayarla(false, true);
+  });
+  genis.addEventListener('change', () => ayarla(false));
+</script>

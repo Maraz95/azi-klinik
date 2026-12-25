@@ -1,0 +1,16 @@
+---
+// Birincil / ikincil buton. href varsa bağlantı, yoksa gerçek <button> üretir.
+const { href, tur = 'birincil', class: sinif, ...diger } = Astro.props;
+const Etiket = href ? 'a' : 'button';
+---
+<Etiket href={href} class:list={['btn', tur, sinif]} {...diger}><slot /></Etiket>
+<style is:global>
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .75rem 1.5rem; border: 2px solid transparent; border-radius: var(--kose-kucuk); font: var(--buton); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+  .btn.birincil { background: var(--kobalt); color: var(--beyaz); }
+  .btn.birincil:hover { background: var(--kobalt-koyu); }
+  .btn.ikincil { background: transparent; border-color: currentColor; color: var(--murekkep); }
+  .btn.ikincil:hover { background: var(--murekkep); border-color: var(--murekkep); color: var(--beyaz); }
+  .btn.acik { background: var(--beyaz); color: var(--murekkep); }
+  .btn.acik:hover { background: var(--skala-2); }
+  .btn:disabled { background: var(--pasif-zemin); border-color: var(--pasif-zemin); color: var(--pasif-yazi); cursor: not-allowed; }
+</style>
