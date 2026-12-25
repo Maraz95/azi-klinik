@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Steps from '../components/Steps.astro';
+import Cta from '../components/Cta.astro';
+import { metin, yollar } from '../i18n';
+import eldiven from '../assets/plak-eldiven.jpg';
+import tarayici from '../assets/tarayici.jpg';
+const { dil } = Astro.props;
+const t = metin[dil].aligners;
+const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) => ({ '@type': 'Question', name: s.b, acceptedAnswer: { '@type': 'Answer', text: s.m } })) }];
+---
+<Base dil={dil} sayfa="aligners" title={t.title} desc={t.desc} veri={veri}>
+  <section class="kap tepe">
+    <div class="yazi"><h1>{t.h1}</h1><p>{t.giris}</p><Button href={`${yollar.contact[dil]}?konu=plak`}>{metin[dil].genel.randevu}</Button></div>
+    <Image src={eldiven} alt={t.alt1} class="foto" widths={[400, 640, 900, 1200]} sizes="(min-width: 64rem) 590px, 94vw" loading="eager" fetchpriority="high" quality={62} />
+  </section>
+  <section class="kap">
+    <h2 class="kisa">{t.bilgiB}</h2>
+    <dl>{t.bilgi.map((b) => <div><dt>{b.b}</dt><dd>{b.m}</dd></div>)}</dl>
+  </section>
+  <section class="bolum kap uygun">
+    <Image src={tarayici} alt={t.alt2} class="foto" widths={[400, 640, 900]} sizes="(min-width: 64rem) 490px, 94vw" quality={62} />
+    <div><h2>{t.uygunB}</h2><ul>{t.uygun.map((u) => <li>{u}</li>)}</ul><p>{t.uygunNot}</p></div>
+  </section>
+  <section class="beyaz bolum"><div class="kap"><h2 class="ara">{t.adimB}</h2><Steps adimlar={t.adim} /></div></section>
+  <section class="bolum kap sss">
+    <h2>{t.sssB}</h2>
+    <div>{t.sss.map((s) => <details><summary>{s.b}</summary><p>{s.m}</p></details>)}</div>
+  </section>
+  <Cta dil={dil} baslik={t.ctaB} yazi={t.ctaM} />
+</Base>
+<style>
+  h1, h2 { margin: 0 0 var(--b2); }
+  .tepe { display: grid; gap: var(--b3) var(--aralik); padding-block: var(--b4) var(--b6); }
+  .yazi p { margin: 0 0 var(--b3); max-width: 48ch; }
+  .tepe .foto { aspect-ratio: 3 / 2; }
+  .kisa { font: var(--h3); }
+  dl { display: grid; gap: 0 var(--aralik); margin: 0; }
+  dl div { padding-block: var(--b2); border-top: 1.5px solid var(--cizgi); }
+  dt { color: var(--gri); } dd { margin: 0; font-weight: 700; }
+  .uygun { display: grid; gap: var(--b4) var(--aralik); align-items: center; }
+  .uygun .foto { aspect-ratio: 4 / 3; }
+  .uygun ul { margin: 0 0 var(--b3); padding: 0; list-style: none; }
+  .uygun li { position: relative; padding: .5rem 0 .5rem 2rem; }
+  .uygun li::before { content: ''; position: absolute; left: 0; top: .8rem; width: .875rem; height: 1.125rem; border-radius: .1875rem .1875rem .4375rem .4375rem; background: var(--skala-3); }
+  .uygun p { margin: 0; color: var(--gri); }
+  .beyaz { background: var(--beyaz); } .ara { margin-bottom: var(--b6); }
+  .sss { display: grid; gap: var(--b3) var(--aralik); }
+  details { border-top: 1.5px solid var(--cizgi); } details:last-child { border-bottom: 1.5px solid var(--cizgi); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--b2); min-height: 4rem; font: var(--h3); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: .625rem; height: .625rem; margin-right: .25rem; border: solid var(--kobalt); border-width: 0 2.5px 2.5px 0; transform: translateY(-.125rem) rotate(45deg); transition: transform .3s var(--yumusak); }
+  details[open] summary::after { transform: translateY(.125rem) rotate(225deg); }
+  details p { margin: 0 0 var(--b3); max-width: 62ch; }
+  @media (min-width: 48rem) { dl { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) {
+    .tepe, .uygun, .sss { grid-template-columns: repeat(12, 1fr); }
+    .tepe { align-items: center; padding-block: var(--b6) var(--b8); }
+    .yazi { grid-column: 1 / 7; padding-right: var(--b4); } .tepe .foto { grid-column: 7 / 13; }
+    dl { grid-template-columns: repeat(4, 1fr); }
+    .uygun .foto { grid-column: 1 / 6; } .uygun > div { grid-column: 7 / 13; }
+    .sss h2 { grid-column: 1 / 5; } .sss > div { grid-column: 5 / 13; }
+  }
+</style>

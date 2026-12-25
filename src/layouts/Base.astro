@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/figtree/wght.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import baslikFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import govdeFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import { metin, yollar } from '../i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { dil, sayfa, title, desc, veri = [] } = Astro.props;
+const t = metin[dil].genel;
+const tam = (y: string) => new URL(y, Astro.site).href.replace(/(?<=\w)\/$/, '');
+const url = sayfa && tam(yollar[sayfa][dil]);
+const kok = tam('/');
+const semalar = [
+  { '@type': 'Dentist', '@id': `${kok}#klinik`, name: t.markaUzun, url: kok, description: `${metin[dil].home.desc} ${t.not}`, image: tam('/paylasim.jpg') },
+  sayfa && { '@type': 'WebPage', url, name: title, description: desc, inLanguage: dil, about: { '@id': `${kok}#klinik` } },
+  ...veri,
+].filter(Boolean);
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#f4f6f8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={baslikFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={govdeFont} as="font" type="font/woff2" crossorigin />
+    {sayfa ? (
+      <>
+        <link rel="canonical" href={url} />
+        <link rel="alternate" hreflang="tr" href={tam(yollar[sayfa].tr)} />
+        <link rel="alternate" hreflang="en" href={tam(yollar[sayfa].en)} />
+        <link rel="alternate" hreflang="x-default" href={tam(yollar[sayfa].tr)} />
+        <meta property="og:url" content={url} />
+      </>
+    ) : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.markaUzun} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_GB'} />
+    <meta property="og:image" content={tam('/paylasim.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={metin[dil].home.s1a} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': semalar })} />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">{t.icerigeGec}</a>
+    <Header dil={dil} sayfa={sayfa} />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <Footer dil={dil} />
+  </body>
+</html>

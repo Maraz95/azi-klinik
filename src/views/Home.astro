@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Slider from '../components/Slider.astro';
+import PlanDemo from '../components/PlanDemo.astro';
+import Steps from '../components/Steps.astro';
+import Cta from '../components/Cta.astro';
+import { metin, yollar } from '../i18n';
+import plak from '../assets/plak-eldiven.jpg';
+const { dil } = Astro.props;
+const m = metin[dil], t = m.home;
+---
+<Base dil={dil} sayfa="home" title={t.title} desc={t.desc}>
+  <Slider dil={dil} />
+  <section class="bolum kap">
+    <div class="bas"><h2>{t.planB}</h2><p class="giris">{t.planM}</p></div>
+    <PlanDemo dil={dil} />
+  </section>
+  <section class="ted bolum">
+    <div class="kap">
+      <div class="bas"><h2>{t.tedB}</h2><p class="giris">{t.tedM}</p></div>
+      <div class="tedler">
+        <article class="one">
+          <Image src={plak} alt={m.aligners.alt1} class="foto" widths={[400, 640, 900]} sizes="(min-width: 64rem) 590px, 94vw" quality={62} />
+          <h3>{m.tedavi.plak.ad}</h3>
+          <p>{m.tedavi.plak.m}</p>
+          <a class="link" href={yollar.aligners[dil]}>{t.tedLink}<span class="gizli">: {m.tedavi.plak.ad}</span></a>
+        </article>
+        <div class="liste">
+          {(['implant', 'kanal', 'dolgu'] as const).map((k) => (
+            <article>
+              <h3>{m.tedavi[k].ad}</h3>
+              <p>{m.tedavi[k].m}</p>
+              <a class="link" href={`${yollar.contact[dil]}?konu=${k}`}>{t.tedRandevu}<span class="gizli">: {m.tedavi[k].ad}</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bolum kap"><h2 class="tek">{t.ziyB}</h2><Steps adimlar={t.ziyaret} /></section>
+  <Cta dil={dil} baslik={t.ctaB} yazi={t.ctaM} />
+</Base>
+<style>
+  h2 { margin: 0 0 var(--b2); } .tek { margin-bottom: var(--b6); }
+  .bas { margin-bottom: var(--b4); }
+  .ted { background: var(--skala-1); }
+  .tedler { display: grid; gap: var(--b6) var(--aralik); }
+  article h3 { margin: 0 0 var(--b1); } article p { margin: 0 0 var(--b1); max-width: 48ch; }
+  .one .foto { aspect-ratio: 3 / 2; margin-bottom: var(--b3); }
+  .liste article { padding-block: var(--b3); border-top: 1.5px solid var(--skala-3); }
+  .liste article:last-child { border-bottom: 1.5px solid var(--skala-3); }
+  .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (min-width: 64rem) {
+    .bas { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--aralik); align-items: end; margin-bottom: var(--b6); }
+    .bas h2 { grid-column: 1 / 6; margin: 0; } .bas p { grid-column: 7 / 13; }
+    .tedler { grid-template-columns: repeat(12, 1fr); }
+    .one { grid-column: 1 / 7; } .liste { grid-column: 8 / 13; }
+  }
+</style>

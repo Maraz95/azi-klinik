@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import FormField from '../components/FormField.astro';
+import { metin, tedaviler } from '../i18n';
+const { dil } = Astro.props;
+const m = metin[dil], t = m.contact;
+const secenekler = [['', t.tedaviSec], ...tedaviler.map((k) => [k, m.tedavi[k].ad]), ['bilmiyorum', t.bilmiyorum]];
+---
+<Base dil={dil} sayfa="contact" title={t.title} desc={t.desc}>
+  <div class="kap duzen">
+    <section>
+      <h1>{t.h1}</h1><p class="giris">{t.giris}</p>
+      <form id="randevu" data-bekle={t.gonderiliyor}>
+        <FormField ad="ad" etiket={t.ad} hata={t.hAd} autocomplete="name" minlength="3" />
+        <div class="iki">
+          <FormField ad="eposta" tur="email" etiket={t.eposta} hata={t.hEposta} autocomplete="email" />
+          <FormField ad="tel" tur="tel" etiket={t.tel} hata={t.hTel} zorunlu={false} autocomplete="tel" pattern="0[0-9]{10}" />
+        </div>
+        <FormField ad="konu" tur="select" etiket={t.tedavi} hata={t.hTedavi} secenekler={secenekler} />
+        <FormField ad="mesaj" tur="textarea" etiket={t.mesaj} hata={t.hMesaj} ipucu={t.mesajIpucu} minlength="10" />
+        <FormField ad="onay" tur="checkbox" etiket={t.onay} hata={t.hOnay} />
+        <Button type="submit">{t.gonder}</Button>
+      </form>
+      <div class="basari" id="basari" role="status" tabindex="-1" hidden>
+        <h2>{t.basariB}</h2><p>{t.basariM}</p><Button type="button" tur="ikincil" id="yeni">{t.yeni}</Button>
+      </div>
+    </section>
+    <aside aria-labelledby="bilgi">
+      <h2 id="bilgi">{t.bilgiB}</h2>
+      <h3>{t.saatB}</h3><ul>{t.saat.map((s) => <li>{s}</li>)}</ul>
+      <h3>{t.adresB}</h3><address>{t.adres}</address>
+      <h3>{t.epostaB}</h3><p>randevu@example.com</p>
+      <h3>{t.acilB}</h3><p>{t.acil}</p>
+    </aside>
+  </div>
+</Base>
+<style>
+  .duzen { display: grid; gap: var(--b6) var(--aralik); padding-block: var(--b4) var(--b8); }
+  h1 { margin: 0 0 var(--b2); }
+  form { display: grid; gap: var(--b3); margin-top: var(--b4); }
+  .iki { display: grid; gap: var(--b3) var(--aralik); }
+  aside { background: var(--skala-1); border-radius: var(--kose); padding: var(--b3); align-self: start; }
+  aside h2 { font: var(--h3); margin: 0; }
+  aside h3 { font: 700 1rem/1.5 var(--font-govde); letter-spacing: 0; margin: var(--b3) 0 .25rem; }
+  aside ul, aside p { list-style: none; margin: 0; padding: 0; } address { font-style: normal; }
+  .basari { margin-top: var(--b4); padding: var(--b3); border: 1.5px solid var(--basari); border-radius: var(--kose); background: var(--beyaz); }
+  .basari h2 { font: var(--h3); color: var(--basari); margin: 0 0 var(--b1); } .basari p { margin: 0 0 var(--b3); }
+  @media (min-width: 48rem) { .iki { grid-template-columns: 1fr 1fr; } form :global(.btn) { justify-self: start; } }
+  @media (min-width: 64rem) { .duzen { grid-template-columns: repeat(12, 1fr); padding-block: var(--b8) var(--b12); } section { grid-column: 1 / 8; } aside { grid-column: 9 / 13; padding: var(--b4); } }
+</style>
+<script>
+  type Alan = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  const form = document.getElementById('randevu') as HTMLFormElement;
+  const basari = document.getElementById('basari')!;
+  const alanlar = [...form.elements].filter((e): e is Alan => e.matches('input, select, textarea'));
+  const dugme = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const dugmeYazi = dugme.textContent!;
+  form.noValidate = true; // Tarayıcı balonu yerine sayfanın dilindeki mesajlar gösterilir.
+
+  const konu = new URLSearchParams(location.search).get('konu');
+  const sec = document.getElementById('konu') as HTMLSelectElement;
+  if (konu && [...sec.options].some((o) => o.value === konu)) sec.value = konu;
+
+  function denetle(a: Alan) {
+    const kisa = 'minLength' in a && a.minLength > 0 && a.value.trim().length < a.minLength;
+    const gecerli = a.checkValidity() && !kisa;
+    const p = document.getElementById(`${a.id}-h`)!;
+    p.hidden = gecerli;
+    p.textContent = gecerli ? '' : a.dataset.hata!;
+    a.setAttribute('aria-invalid', String(!gecerli));
+    return gecerli;
+  }
+  alanlar.forEach((a) => a.addEventListener(a.matches('select, [type=checkbox]') ? 'change' : 'input', () => {
+    if (a.getAttribute('aria-invalid') === 'true') denetle(a);
+  }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const hatali = alanlar.filter((a) => !denetle(a));
+    if (hatali.length) return hatali[0].focus();
+    dugme.disabled = true;
+    dugme.textContent = form.dataset.bekle!;
+    setTimeout(() => { // Öğrenci projesi: veri hiçbir yere gönderilmez.
+      form.hidden = true; basari.hidden = false; basari.focus();
+      dugme.disabled = false; dugme.textContent = dugmeYazi;
+    }, 700);
+  });
+  document.getElementById('yeni')!.addEventListener('click', () => {
+    form.reset(); basari.hidden = true; form.hidden = false; alanlar[0].focus();
+  });
+</script>
