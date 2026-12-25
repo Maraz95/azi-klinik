@@ -62,6 +62,7 @@ const slaytlar = [
   .skala button:nth-child(1) { --ton: var(--skala-1); } .skala button:nth-child(2) { --ton: var(--skala-2); } .skala button:nth-child(3) { --ton: var(--skala-3); }
   .skala button:hover { transform: translateY(.25rem); }
   .skala button[aria-pressed='true'] { background: var(--murekkep); color: var(--beyaz); transform: translateY(.5rem); }
+  @media (max-width: 23.99rem) { .mini { display: none; } .kart { padding: .5rem .75rem; } }
   @media (min-width: 48rem) { .skala button { font-size: 1.0625rem; } .slayt .foto { aspect-ratio: 16 / 9; } }
   @media (min-width: 64rem) {
     .hero { padding-top: var(--b6); }
