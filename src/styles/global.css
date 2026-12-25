@@ -4,7 +4,7 @@ html { background: var(--mine); color: var(--murekkep); -webkit-text-size-adjust
 body { margin: 0; font: var(--govde); }
 h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
 h1 { font: var(--h1); } h2 { font: var(--h2); } h3 { font: var(--h3); letter-spacing: -.01em; }
-p { text-wrap: pretty; }
+p, dd, li { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 ::selection { background: var(--skala-3); color: var(--murekkep); }
 :focus-visible { outline: 3px solid var(--kobalt); outline-offset: 3px; border-radius: 4px; }

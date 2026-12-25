@@ -13,7 +13,7 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
 ---
 <Base dil={dil} sayfa="aligners" title={t.title} desc={t.desc} veri={veri}>
   <section class="kap tepe">
-    <div class="yazi"><h1>{t.h1}</h1><p>{t.giris}</p><Button href={`${yollar.contact[dil]}?konu=plak`}>{metin[dil].genel.randevu}</Button></div>
+    <div class="yazi"><h1>{t.h1}</h1><p>{t.giris}</p><div class="dugmeler"><Button href={`${yollar.contact[dil]}?konu=plak`}>{metin[dil].genel.randevu}</Button><Button href="#adimlar" tur="ikincil">{t.adimL}</Button></div></div>
     <Image src={eldiven} alt={t.alt1} class="foto" widths={[400, 640, 900, 1200]} sizes="(min-width: 64rem) 590px, 94vw" loading="eager" fetchpriority="high" quality={62} />
   </section>
   <section class="kap">
@@ -24,7 +24,7 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
     <Image src={tarayici} alt={t.alt2} class="foto" widths={[400, 640, 900]} sizes="(min-width: 64rem) 490px, 94vw" quality={62} />
     <div><h2>{t.uygunB}</h2><ul>{t.uygun.map((u) => <li>{u}</li>)}</ul><p>{t.uygunNot}</p></div>
   </section>
-  <section class="beyaz bolum"><div class="kap"><h2 class="ara">{t.adimB}</h2><Steps adimlar={t.adim} /></div></section>
+  <section class="beyaz bolum" id="adimlar"><div class="kap"><h2 class="ara">{t.adimB}</h2><Steps adimlar={t.adim} /></div></section>
   <section class="bolum kap sss">
     <h2>{t.sssB}</h2>
     <div>{t.sss.map((s) => <details><summary>{s.b}</summary><p>{s.m}</p></details>)}</div>
@@ -35,6 +35,7 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
   h1, h2 { margin: 0 0 var(--b2); }
   .tepe { display: grid; gap: var(--b3) var(--aralik); padding-block: var(--b4) var(--b6); }
   .yazi p { margin: 0 0 var(--b3); max-width: 48ch; }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: var(--b1); }
   .tepe .foto { aspect-ratio: 3 / 2; }
   .kisa { font: var(--h3); }
   dl { display: grid; gap: 0 var(--aralik); margin: 0; }

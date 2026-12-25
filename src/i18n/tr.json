@@ -77,6 +77,7 @@
     "uygun": ["Hafif ve orta düzeyde çapraşıklığı olanlar", "Dişlerinin arasında boşluk bulunanlar", "Plağı her gün düzenli takabilecek kişiler"],
     "uygunNot": "Diş eti hastalığı ya da tedavi edilmemiş çürük varsa önce onlar tedavi edilir. Uygun olup olmadığınıza muayeneden sonra hekiminiz karar verir.",
     "adimB": "Tedavi nasıl ilerler?",
+    "adimL": "Adımları görün",
     "adim": [
       { "b": "Tarama", "m": "Dişleriniz ağız içi tarayıcıyla üç boyutlu görüntülenir." },
       { "b": "Plan", "m": "Dişlerin aşama aşama hareketi tablette gösterilir. Onayınız olmadan plak üretilmez." },

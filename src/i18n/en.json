@@ -77,6 +77,7 @@
     "uygun": ["People with mild to moderate crowding", "People with gaps between their teeth", "Those who can wear the trays consistently every day"],
     "uygunNot": "Gum disease or untreated decay is treated first. Your dentist decides whether aligners suit you after an examination.",
     "adimB": "How does treatment progress?",
+    "adimL": "See the steps",
     "adim": [
       { "b": "Scan", "m": "Your teeth are captured in 3D with an intraoral scanner." },
       { "b": "Plan", "m": "You see each stage of tooth movement on a tablet. No tray is made without your approval." },
