@@ -1,0 +1,17 @@
+# Azı Akıllı Diş Kliniği
+
+> Akıllı klinik konulu, Türkçe ve İngilizce bir öğrenci projesi. Azı gerçek bir klinik değildir, sağlık hizmeti sunmaz. Adres ve e-posta bilgileri örnektir.
+
+Site, diş tedavisinin hastaya tablet üzerinden, başlamadan önce gösterilmesi fikrini anlatır.
+
+## Sayfalar (Türkçe)
+- [Ana sayfa](https://azi-klinik.vercel.app/): tablette tedavi planı, diş haritası, tedaviler, ilk ziyaret
+- [Şeffaf plak tedavisi](https://azi-klinik.vercel.app/tedaviler/seffaf-plak): kimlere uygun, adımlar, sık sorulanlar
+- [Akıllı klinik](https://azi-klinik.vercel.app/akilli-klinik): tedavi planının içeriği, araçlar, hasta verisi
+- [İletişim](https://azi-klinik.vercel.app/iletisim): örnek randevu formu, form hiçbir yere gönderilmez
+
+## Pages (English)
+- [Home](https://azi-klinik.vercel.app/en)
+- [Clear aligner treatment](https://azi-klinik.vercel.app/en/treatments/clear-aligners)
+- [Smart clinic](https://azi-klinik.vercel.app/en/smart-clinic)
+- [Contact](https://azi-klinik.vercel.app/en/contact)
