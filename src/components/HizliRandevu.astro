@@ -1,0 +1,26 @@
+---
+// Üç seçimle randevu: seçimler iletişim formuna adresle taşınır, form orada dolu açılır.
+import Button from './Button.astro';
+import FormField from './FormField.astro';
+import { metin, yollar, tedaviler } from '../i18n';
+const { dil } = Astro.props;
+const m = metin[dil], c = m.contact;
+const konular = [['bilmiyorum', c.bilmiyorum], ...tedaviler.map((k) => [k, m.tedavi[k].ad])];
+---
+<section class="kap hizli">
+  <form action={yollar.contact[dil]}>
+    <h2>{m.home.hizliB}</h2>
+    <FormField ad="konu" tur="select" etiket={c.tedavi} secenekler={konular} zorunlu={false} />
+    <FormField ad="gun" tur="select" etiket={c.gunKisa} secenekler={[['', c.farketmez], ...Object.entries(c.gunler)]} zorunlu={false} />
+    <FormField ad="zaman" tur="select" etiket={c.zamanKisa} secenekler={[['', c.farketmez], ...Object.entries(c.zamanlar)]} zorunlu={false} />
+    <Button type="submit">{m.home.hizliL}</Button>
+  </form>
+</section>
+<style>
+  .hizli { padding-top: var(--b6); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b2) var(--aralik); padding: var(--b3); background: var(--beyaz); border: 1.5px solid var(--cizgi); border-radius: var(--kose); }
+  h2 { font: var(--h3); margin: 0; }
+  h2, h2 + :global(.alan), form :global(.btn) { grid-column: 1 / -1; }
+  @media (min-width: 48rem) { form { grid-template-columns: repeat(3, 1fr); } h2 + :global(.alan) { grid-column: auto; } h2 { grid-column: 1 / -1; } form :global(.btn) { grid-column: 1 / -1; justify-self: start; } }
+  @media (min-width: 75rem) { form { grid-template-columns: 1.5fr 1.25fr 1fr 1fr auto; align-items: end; padding: var(--b3) var(--b4); } h2 { grid-column: auto; align-self: center; max-width: 17ch; } form :global(.btn) { grid-column: auto; } }
+</style>

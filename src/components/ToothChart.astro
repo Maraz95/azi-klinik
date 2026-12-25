@@ -1,32 +1,10 @@
 ---
-// Üst çene diş haritası: 16 diş yarım elips üzerine dizilir. Çizim tamamen hesapla üretilir.
-const { etiket, eksik = -1 } = Astro.props;
-const gen = [42, 44, 44, 34, 33, 34, 30, 36];
-const yuk = [44, 47, 47, 42, 41, 42, 36, 38];
-const olcu = [...gen.map((g, i) => [g, yuk[i]]), ...gen.map((g, i) => [g, yuk[i]]).reverse()];
-const A = 188, B = 252, M = 240, N = 300;
-// Dişleri eşit boşlukla yerleştirmek için yay uzunluğu örneklenir.
-const yay: [number, number][] = [[Math.PI, 0]];
-for (let i = 1, x0 = M - A, y0 = N; i <= 2000; i++) {
-  const a = Math.PI + (Math.PI * i) / 2000;
-  const x = M + A * Math.cos(a), y = N + B * Math.sin(a);
-  yay.push([a, yay[i - 1][1] + Math.hypot(x - x0, y - y0)]);
-  x0 = x; y0 = y;
-}
-const toplam = olcu.reduce((s, [g]) => s + g, 0);
-const bosluk = (yay[2000][1] - toplam) / 16;
-let yer = bosluk / 2;
-const disler = olcu.map(([g, h], i) => {
-  const hedef = yer + g / 2;
-  yer += g + bosluk;
-  const a = yay.find(([, u]) => u >= hedef)![0];
-  const x = M + A * Math.cos(a), y = N + B * Math.sin(a);
-  const aci = (Math.atan2(B * Math.cos(a), -A * Math.sin(a)) * 180) / Math.PI;
-  return { i, g, h, x: +x.toFixed(1), y: +y.toFixed(1), aci: +aci.toFixed(1), azi: i < 3 || i > 12 };
-});
+// Üst çene diş haritası. Bir grup seçilince ilgili dişler renklenir.
+import { disler } from '../lib/disler';
+const { etiket, eksik = -1, sec = '' } = Astro.props;
 const grup = (i: number) => ['plak', i === 3 && 'implant', i === 14 && 'kanal', (i === 7 || i === 8) && 'dolgu'].filter(Boolean).join(' ');
 ---
-<svg class="harita" viewBox="0 0 480 344" role="img" aria-label={etiket}>
+<svg class="harita" data-sec={sec || undefined} viewBox="0 0 480 344" role="img" aria-label={etiket}>
   {disler.map((d) => (
     <g transform={`translate(${d.x} ${d.y}) rotate(${d.aci})`}>
       <g class:list={['dis', { yok: d.i === eksik }]} data-g={grup(d.i)} style={`--i:${d.i}`}>
@@ -40,5 +18,6 @@ const grup = (i: number) => ['plak', i === 3 && 'implant', i === 14 && 'kanal', 
   .harita { display: block; width: 100%; height: auto; overflow: visible; }
   .dis rect { fill: var(--skala-1); stroke: var(--skala-3); stroke-width: 1.5; transition: fill .35s, stroke .35s; }
   .dis path { fill: none; stroke: var(--skala-3); stroke-width: 2.5; stroke-linecap: round; transition: stroke .35s; }
+  .harita[data-sec='kanal'] [data-g~='kanal'] rect { fill: var(--dis-eti); stroke: var(--murekkep); }
   .dis.yok rect { fill: none; stroke: var(--murekkep); stroke-width: 2; stroke-dasharray: 5 5; }
 </style>

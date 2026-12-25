@@ -13,9 +13,16 @@
     "telif": "Azı Smart Dental Clinic, 2026",
     "footerSlogan": "See it first, then decide.",
     "sayfalar": "Pages",
-    "fotolar": "Photos: Unsplash"
+    "fotolar": "Photos: Unsplash",
+    "tedaviler": "Treatments",
+    "ornekBilgi": "Sample details"
   },
-  "nav": { "home": "Home", "aligners": "Clear aligners", "smart": "Smart clinic", "contact": "Contact" },
+  "nav": {
+    "home": "Home",
+    "aligners": "Clear aligners",
+    "smart": "Smart clinic",
+    "contact": "Contact"
+  },
   "home": {
     "title": "Azı Smart Dental Clinic | See your treatment first",
     "desc": "With an intraoral scan and a treatment plan explained on a tablet, see every step of your dental treatment before it starts.",
@@ -37,7 +44,7 @@
     "s3k": "The clinic",
     "s3a": "Dental treatment room with daylight, white cabinets and a wooden floor",
     "planB": "Which tooth needs what?",
-    "planM": "A simplified example of the tooth map you will see at your check-up. Pick a treatment to mark the teeth it involves.",
+    "planM": "A simplified version of the plan you will see at your check-up. Pick a treatment to see which teeth it involves, how long it takes and what you will feel.",
     "planSec": "Pick a treatment",
     "planHarita": "Upper jaw tooth map, sixteen teeth",
     "tedB": "Treatments",
@@ -52,13 +59,29 @@
       { "b": "You decide", "m": "You can read the plan again at home. Nobody expects an answer the same day." }
     ],
     "ctaB": "Let’s start with your question",
-    "ctaM": "You don’t need to know which treatment you need. A few sentences are enough."
+    "ctaM": "You don’t need to know which treatment you need. A few sentences are enough.",
+    "hizliB": "Start your booking in three picks",
+    "hizliL": "Continue",
+    "sureB": "How long does it take?",
+    "hisB": "What will you feel?",
+    "sonraB": "Afterwards",
+    "planNot": "This is general information. Your own plan comes out of the check-up.",
+    "kesitB": "What happens inside the tooth?",
+    "kesitM": "In this cross-section of the jaw, blue marks the spot being treated.",
+    "sozB": "Raise your hand and we stop",
+    "sozM": "Being nervous about the dentist is very common. It can be the first thing you tell us.",
+    "sozA": "Dentist and patient smiling and talking face to face in the treatment room",
+    "soz": [
+      { "b": "We tell you first", "m": "Before each step we explain what we will do and what you will feel." },
+      { "b": "You can ask for a break", "m": "We pause even in the middle of treatment. You don’t have to say why." },
+      { "b": "Day one can be just a talk", "m": "If you don’t feel ready, we do no treatment at the first visit." }
+    ]
   },
   "tedavi": {
-    "plak": { "ad": "Clear aligners", "m": "Straightens crowded or spaced teeth with removable clear trays.", "harita": "An aligner wraps every tooth. With each new tray, selected teeth move very slightly." },
-    "implant": { "ad": "Implant", "m": "Replaces a missing tooth with a root placed in the jawbone and a crown on top.", "harita": "One missing tooth is marked. The teeth next to it are left untouched." },
-    "kanal": { "ad": "Root canal", "m": "The inside of an inflamed tooth is cleaned and the tooth stays in place.", "harita": "A molar at the back is marked. The aim is to save the tooth instead of removing it." },
-    "dolgu": { "ad": "Tooth-coloured filling", "m": "Decay is removed and the gap is filled in the same shade as your tooth.", "harita": "Two front teeth are marked. The filling colour is picked with a shade guide." }
+    "plak": { "ad": "Clear aligners", "m": "Straightens crowded or spaced teeth with removable clear trays.", "harita": "An aligner wraps every tooth. With each new tray, selected teeth move very slightly.", "sure": "Usually 6–18 months", "his": "A few days of pressure with each new tray", "sonra": "You wear a retainer to keep the teeth in place" },
+    "implant": { "ad": "Implant", "m": "Replaces a missing tooth with a root placed in the jawbone and a crown on top.", "harita": "One missing tooth is marked. The teeth next to it are left untouched.", "sure": "Usually 3–6 months over several visits", "his": "Done under local anaesthetic, may feel tender for a few days", "sonra": "Brushed like your own tooth, with regular check-ups", "cizim": "Jaw cross-section of an implant: a blue screw in the bone with a tooth on top" },
+    "kanal": { "ad": "Root canal", "m": "The inside of an inflamed tooth is cleaned and the tooth stays in place.", "harita": "A molar at the back is marked. The aim is to save the tooth instead of removing it.", "sure": "Usually 1–3 visits", "his": "The tooth is numbed, may feel tender for a few days", "sonra": "A crown is often recommended for back teeth", "cizim": "Jaw cross-section of a molar: the canals inside the roots are blue" },
+    "dolgu": { "ad": "Tooth-coloured filling", "m": "Decay is removed and the gap is filled in the same shade as your tooth.", "harita": "Two front teeth are marked. The filling colour is picked with a shade guide.", "sure": "Usually a single visit", "his": "Numbed if needed, may be sensitive to cold for a short time", "sonra": "You can eat once the numbness wears off", "cizim": "Jaw cross-section of a front tooth: the filling at its corner is blue" }
   },
   "aligners": {
     "title": "Clear aligner treatment | Azı Smart Dental Clinic",
@@ -93,7 +116,28 @@
       { "b": "What if I lose a tray?", "m": "Call the clinic right away. Your dentist may ask you to move to the previous or next tray." }
     ],
     "ctaB": "Let’s see if it suits you",
-    "ctaM": "At the check-up we scan your teeth and show the possible result on a tablet."
+    "ctaM": "At the check-up we scan your teeth and show the possible result on a tablet.",
+    "asamaB": "Teeth move into place tray by tray",
+    "asamaM": "Drag the slider. Dashed lines show where each tooth is heading.",
+    "asamaE": "Where are you in treatment?",
+    "asamaBas": "Start",
+    "asamaSon": "Last tray",
+    "asamaL": "Play from the start",
+    "asamaA": "Crowded upper teeth moving into an even row with aligners",
+    "evre": ["The teeth are crowded. The scan records this position.", "The first trays turn the most rotated teeth.", "As space opens up, the front teeth line up.", "The teeth are in place. A retainer comes next."],
+    "asamaNot": "Illustrative drawing. The number of trays differs from person to person.",
+    "farkB": "Aligners or braces?",
+    "farkM": "Both straighten teeth. After the check-up we look together at which one suits you.",
+    "farkK": "Comparison",
+    "farkP": "Clear aligners",
+    "farkT": "Braces",
+    "fark": [
+      { "b": "Appearance", "p": "Noticeable only up close", "t": "Visible on the teeth" },
+      { "b": "Eating", "p": "Take the tray out and eat what you like", "t": "You avoid hard and sticky foods" },
+      { "b": "Brushing", "p": "As usual, with the tray out", "t": "Cleaning around the wires takes longer" },
+      { "b": "What it asks of you", "p": "Wearing it 20–22 hours a day", "t": "Coming to regular check-ups" },
+      { "b": "Complex cases", "p": "May not always be enough", "t": "Can be used in more cases" }
+    ]
   },
   "smart": {
     "title": "Smart clinic: your treatment plan on a tablet | Azı",
@@ -118,7 +162,17 @@
     "veriB": "Your images belong to you",
     "veriM": "Health data is a special category of personal data. Your images are never shared without your explicit consent. You can ask for a copy at any time.",
     "ctaB": "Let’s make your plan together",
-    "ctaM": "At the first visit we scan your teeth and answer your questions."
+    "ctaM": "At the first visit we scan your teeth and answer your questions.",
+    "ornek": { "b": "Treatment plan", "etiket": "Sample", "harita": "Tooth map with a back molar marked", "dis": "Back molar on the left", "sorun": "Decay has reached the nerve of the tooth.", "secB": "Options", "randevuB": "Visits", "ucretB": "Price", "ucret": "Written here after the check-up", "oneri": "Dentist’s suggestion" },
+    "secenek": [
+      { "b": "Root canal", "m": "The tooth stays. Takes three visits." },
+      { "b": "Extraction and implant", "m": "The tooth is removed. Takes months to complete." }
+    ],
+    "randevu": [
+      { "b": "Canals are cleaned", "m": "About 60 minutes" },
+      { "b": "Scan for the crown", "m": "About 30 minutes" },
+      { "b": "Crown is fitted", "m": "About 30 minutes" }
+    ]
   },
   "contact": {
     "title": "Contact and booking | Azı Smart Dental Clinic",
@@ -152,7 +206,14 @@
     "adres": "Örnek Mahallesi, Deneme Sokak No: 1, Antalya, Türkiye",
     "epostaB": "Email (sample)",
     "acilB": "In an emergency",
-    "acil": "Call 112 if you have fast-growing facial swelling, trouble breathing, or bleeding that won’t stop."
+    "acil": "Call 112 if you have fast-growing facial swelling, trouble breathing, or bleeding that won’t stop.",
+    "gun": "Preferred day (optional)",
+    "zaman": "Preferred time (optional)",
+    "farketmez": "Any",
+    "gunKisa": "Day",
+    "zamanKisa": "Time",
+    "gunler": { "pzt": "Monday", "sal": "Tuesday", "car": "Wednesday", "per": "Thursday", "cum": "Friday", "cmt": "Saturday" },
+    "zamanlar": { "sabah": "Morning", "ogle": "Midday", "ogleden-sonra": "Afternoon" }
   },
   "yok": {
     "title": "Page not found | Azı",

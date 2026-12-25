@@ -1,5 +1,5 @@
 ---
-// Tedavi seçilince ilgili dişler haritada işaretlenir. JavaScript gerekmez, :has() yeterli.
+// Tedavi seçilince ilgili dişler ve o tedavinin bilgileri görünür. JavaScript gerekmez, :has() yeterli.
 import ToothChart from './ToothChart.astro';
 import { metin, tedaviler } from '../i18n';
 const { dil } = Astro.props;
@@ -15,10 +15,21 @@ const t = metin[dil];
   <div class="ekran">
     <ToothChart etiket={t.home.planHarita} />
     <div class="aciklama" aria-live="polite">
-      {tedaviler.map((k) => <p data-p={k}><strong>{t.tedavi[k].ad}.</strong> {t.tedavi[k].harita}</p>)}
+      {tedaviler.map((k) => (
+        <div data-p={k}>
+          <h3>{t.tedavi[k].ad}</h3>
+          <p>{t.tedavi[k].harita}</p>
+          <dl>
+            <div><dt>{t.home.sureB}</dt><dd>{t.tedavi[k].sure}</dd></div>
+            <div><dt>{t.home.hisB}</dt><dd>{t.tedavi[k].his}</dd></div>
+            <div><dt>{t.home.sonraB}</dt><dd>{t.tedavi[k].sonra}</dd></div>
+          </dl>
+        </div>
+      ))}
     </div>
   </div>
 </div>
+<p class="plan-not">{t.home.planNot}</p>
 <style>
   .plan { display: grid; gap: var(--b3) var(--aralik); }
   fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--b1); align-content: start; grid-template-columns: 1fr 1fr; }
@@ -28,18 +39,23 @@ const t = metin[dil];
   label:has(:checked) { background: var(--kobalt); border-color: var(--kobalt); color: var(--beyaz); }
   label:has(:focus-visible) { outline: 3px solid var(--kobalt); outline-offset: 3px; }
   input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
-  .ekran { background: var(--murekkep); color: var(--beyaz); border-radius: 1.25rem; padding: var(--b4) var(--b3) var(--b3); }
+  .ekran { display: grid; gap: var(--b4) var(--b6); background: var(--murekkep); color: var(--beyaz); border-radius: 1.25rem; padding: var(--b4) var(--b3) var(--b3); }
   .ekran :global(.harita) { max-width: 30rem; margin-inline: auto; }
-  .aciklama { display: grid; margin-top: var(--b3); }
-  .aciklama p { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity .3s; }
+  .aciklama { display: grid; }
+  .aciklama > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s; }
+  h3, .aciklama p, dl, dd { margin: 0; } .aciklama p { margin: var(--b1) 0 var(--b3); }
+  dl div { padding-block: .75rem; border-top: 1px solid var(--koyu-cizgi); }
+  dt { font: var(--kucuk); color: var(--koyu-yazi); } dd { font-weight: 600; line-height: 1.4; }
+  .plan-not { margin: var(--b2) 0 0; font: var(--kucuk); color: var(--gri); }
   .plan:has([value='plak']:checked) [data-p='plak'], .plan:has([value='implant']:checked) [data-p='implant'],
   .plan:has([value='kanal']:checked) [data-p='kanal'], .plan:has([value='dolgu']:checked) [data-p='dolgu'] { visibility: visible; opacity: 1; }
   .plan:has([value='plak']:checked) :global([data-g~='plak'] rect), .plan:has([value='implant']:checked) :global([data-g~='implant'] rect),
   .plan:has([value='kanal']:checked) :global([data-g~='kanal'] rect), .plan:has([value='dolgu']:checked) :global([data-g~='dolgu'] rect) { fill: var(--dis-eti); stroke: var(--beyaz); }
   @media (min-width: 64rem) {
     .plan { grid-template-columns: repeat(12, 1fr); }
-    fieldset { grid-column: 1 / 5; grid-template-columns: 1fr; }
-    label { min-height: 4rem; padding-inline: 1.25rem; font-size: 1.125rem; }
-    .ekran { grid-column: 5 / 13; padding: var(--b6) var(--b6) var(--b4); }
+    fieldset { grid-column: 1 / 4; grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); align-content: stretch; }
+    label { padding-inline: 1.25rem; font-size: 1.125rem; }
+    .ekran { grid-column: 4 / 13; grid-template-columns: 1.35fr 1fr; align-items: center; padding: var(--b6); }
+    .plan-not { margin-left: calc(25% + var(--aralik) / 4); }
   }
 </style>

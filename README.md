@@ -28,6 +28,7 @@ npm test         # derlenen siteyi denetler (Google Chrome kurulu olmalı)
 |---|---|
 | `src/styles/tokens.css` | Stil rehberi: renk, yazı, boşluk ve köşe değerlerinin tek yeri |
 | `src/components/` | Header, Footer, Button, Slider, FormField ve diğer ortak parçalar |
+| `src/lib/disler.ts` | 16 dişin yerini hesaplar; diş haritası ve plak çizimi buradan okur |
 | `src/i18n/` | Türkçe ve İngilizce metinler, sayfa adresleri |
 | `src/views/` | Sayfaların kendisi; iki dil aynı dosyayı kullanır |
 | `src/pages/` | Adresler |
@@ -46,6 +47,7 @@ Hepsi Unsplash lisansıyla kullanıldı.
 | `tarayici.jpg` | Quang Tri NGUYEN | https://unsplash.com/photos/ER1vKAWRqns |
 | `seffaf-plak.jpg` | TDG Philippines | https://unsplash.com/photos/uTUsnv_UCSQ |
 | `plak-eldiven.jpg` | Katarzyna Zygnerska | https://unsplash.com/photos/Mv7xZmOgrQk |
+| `klinik-konusma.jpg` | TDG Philippines | https://unsplash.com/photos/Bg81yWKZlMg |
 | `klinik-odasi.jpg` | Kari Bjorn Photography | https://unsplash.com/photos/Fdku_oMrDvk |
 
 ## Yapay zekâ kullanımı

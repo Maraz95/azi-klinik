@@ -1,0 +1,65 @@
+---
+// Çene kesiti: üç tedavi aynı diş dizisinin içinde gösterilir. Mavi, tedavinin yapıldığı yerdir.
+import { metin, yollar } from '../i18n';
+const { dil } = Astro.props;
+const m = metin[dil];
+const G = 392, A = G / 3; // bir sütunda üç diş, dişler arası eşit
+const azi = 'M-60 150C-72 120-76 92-68 62C-62 40-40 38-28 48C-18 56-10 56 0 50C10 56 18 56 28 48C40 38 62 40 68 62C76 92 72 120 60 150C66 200 64 260 46 318C42 332 30 332 28 318C24 270 18 226 0 212C-18 226-24 270-28 318C-30 332-42 332-46 318C-64 260-66 200-60 150Z';
+const on = 'M-42 150C-54 112-58 78-52 52Q-49 42-38 42H38Q49 42 52 52C58 78 54 112 42 150C45 210 30 280 11 322Q0 337-11 322C-30 280-45 210-42 150Z';
+const tac = 'M-60 146C-72 118-76 92-68 62C-62 40-40 38-28 48C-18 56-10 56 0 50C10 56 18 56 28 48C40 38 62 40 68 62C76 92 72 118 60 146Q34 160 0 160T-60 146Z';
+const kanal = 'M-26 112Q-20 92-10 106Q0 112 10 106Q20 92 26 112Q32 134 40 164Q54 236 39 310Q40 240 24 188Q14 158 0 158Q-14 158-24 188Q-40 240-39 310Q-54 236-40 164Q-32 134-26 112Z';
+const komsu: Record<string, [number, string][]> = { // ekranın iki ucunda çene kesintisiz sürsün
+  implant: [[0, azi], [2, azi], ...Array.from({ length: 8 }, (_, i) => [-1 - i, azi] as [number, string])],
+  kanal: [[0, azi], [2, on]],
+  dolgu: [[0, on], [2, azi], ...Array.from({ length: 8 }, (_, i) => [3 + i, azi] as [number, string])],
+};
+const x = (i: number) => +(A * (i + 0.5)).toFixed(1);
+const etler = (k: string) => (k === 'implant' ? [-8, 3] : k === 'dolgu' ? [0, 11] : [0, 3]);
+const et = ([a, b]: number[]) => `M${(A * a - 1).toFixed(1)} 118h1${Array.from({ length: b - a }, () => `q${(A / 2).toFixed(2)} 68 ${A.toFixed(2)} 0`).join('')}h1V178H${(A * a - 1).toFixed(1)}Z`;
+---
+<div class="cene">
+  <div class="kap ic">
+    {(['implant', 'kanal', 'dolgu'] as const).map((k) => (
+      <article>
+        <div class="cizim">
+          <svg class="kesit" viewBox={`0 0 ${G} 350`} role="img" aria-label={m.tedavi[k].cizim}>
+            <rect class="hava" x={A * etler(k)[0] - 1} y="0" width={A * (etler(k)[1] - etler(k)[0]) + 2} height="160" />
+            <path class="et" d={et(etler(k))} />
+            {komsu[k].map(([i, d]) => <path class="komsu" d={d} transform={`translate(${x(i)} 0)`} />)}
+            <g transform={`translate(${x(1)} 0)`}>
+              {k === 'implant' && <><path class="is" d="M-20 158H20L14 312Q0 328-14 312Z" /><path class="dis-ac" d="M-27 192L27 182M-26 216L26 206M-25 240L25 230M-23 264L23 254M-20 288L20 278" /><path class="dis" d={tac} /></>}
+              {k === 'kanal' && <><path class="dis" d={azi} /><path class="is" d={kanal} /></>}
+              {k === 'dolgu' && <><clipPath id="on-dis"><path d={on} /></clipPath><path class="dis" d={on} /><path class="is" d="M2 30H70V122C40 118 12 88 2 30Z" clip-path="url(#on-dis)" /><path class="cevre" d={on} /></>}
+            </g>
+          </svg>
+        </div>
+        <div class="yazi">
+          <h3>{m.tedavi[k].ad}</h3>
+          <p>{m.tedavi[k].m}</p>
+          <a class="link" href={`${yollar.contact[dil]}?konu=${k}`}>{m.home.tedRandevu}<span class="gizli">: {m.tedavi[k].ad}</span></a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+<style>
+  .cene { background: var(--skala-2); overflow-x: clip; padding-block: var(--b3) var(--bolum); }
+  h3 { margin: 0 0 var(--b1); } p { margin: 0 0 var(--b1); max-width: 34ch; }
+  svg { display: block; overflow: visible; }
+  .hava { fill: var(--skala-1); } .et { fill: var(--dis-eti); }
+  .komsu { fill: var(--beyaz); fill-opacity: .5; stroke: var(--skala-3); stroke-width: 2; }
+  .dis { fill: var(--beyaz); stroke: var(--murekkep); stroke-width: 2.5; stroke-linejoin: round; }
+  .cevre { fill: none; stroke: var(--murekkep); stroke-width: 2.5; stroke-linejoin: round; }
+  .is { fill: var(--kobalt); } .dis-ac { stroke: var(--kobalt); stroke-width: 9; stroke-linecap: round; }
+  @media (max-width: 63.99rem) {
+    article { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--b2); align-items: center; padding-block: var(--b2); }
+    article + article { border-top: 1.5px solid var(--skala-3); }
+    .cizim { overflow: hidden; } svg { width: 18.75rem; margin-left: -5.625rem; }
+    .hava, .komsu { display: none; }
+  }
+  @media (min-width: 64rem) {
+    .cene { padding-top: 0; }
+    .ic { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .yazi { padding: var(--b3) var(--b3) 0; text-align: center; } p { margin-inline: auto; }
+  }
+</style>

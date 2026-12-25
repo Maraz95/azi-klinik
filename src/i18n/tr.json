@@ -13,9 +13,16 @@
     "telif": "Azı Akıllı Diş Kliniği, 2026",
     "footerSlogan": "Önce görün, sonra karar verin.",
     "sayfalar": "Sayfalar",
-    "fotolar": "Fotoğraflar: Unsplash"
+    "fotolar": "Fotoğraflar: Unsplash",
+    "tedaviler": "Tedaviler",
+    "ornekBilgi": "Örnek bilgiler"
   },
-  "nav": { "home": "Ana sayfa", "aligners": "Şeffaf plak", "smart": "Akıllı klinik", "contact": "İletişim" },
+  "nav": {
+    "home": "Ana sayfa",
+    "aligners": "Şeffaf plak",
+    "smart": "Akıllı klinik",
+    "contact": "İletişim"
+  },
   "home": {
     "title": "Azı Akıllı Diş Kliniği | Tedavinizi önceden görün",
     "desc": "Ağız içi tarama ve tabletten anlatılan tedavi planıyla, diş tedavinizin her adımını başlamadan önce görün.",
@@ -37,7 +44,7 @@
     "s3k": "Klinik",
     "s3a": "Gün ışığı alan, beyaz dolaplı ve ahşap zeminli diş muayene odası",
     "planB": "Hangi dişe ne yapılacak?",
-    "planM": "Muayenede göreceğiniz diş haritasının sade bir örneği. Bir tedavi seçin, ilgili dişler haritada işaretlensin.",
+    "planM": "Muayenede göreceğiniz planın sade bir örneği. Bir tedavi seçin; hangi dişlere yapıldığını, ne kadar sürdüğünü ve ne hissedeceğinizi görün.",
     "planSec": "Tedavi seçin",
     "planHarita": "Üst çene diş haritası, on altı diş",
     "tedB": "Tedaviler",
@@ -52,13 +59,29 @@
       { "b": "Siz karar verirsiniz", "m": "Planı evde de okuyabilirsiniz. Aynı gün karar vermeniz beklenmez." }
     ],
     "ctaB": "Aklınızdaki soruyla başlayalım",
-    "ctaM": "Hangi tedaviye ihtiyacınız olduğunu bilmeniz gerekmez. Birkaç cümle yazmanız yeterli."
+    "ctaM": "Hangi tedaviye ihtiyacınız olduğunu bilmeniz gerekmez. Birkaç cümle yazmanız yeterli.",
+    "hizliB": "Randevunuzu üç seçimle başlatın",
+    "hizliL": "Devam edin",
+    "sureB": "Ne kadar sürer?",
+    "hisB": "Ne hissedersiniz?",
+    "sonraB": "Sonrasında",
+    "planNot": "Bilgiler geneldir. Sizin planınız muayenede çıkar.",
+    "kesitB": "Dişin içinde ne oluyor?",
+    "kesitM": "Çene kesitinde mavi görünen yer, tedavinin yapıldığı yerdir.",
+    "sozB": "Elinizi kaldırın, dururuz",
+    "sozM": "Diş hekiminden çekinmek çok yaygındır. Randevuda ilk cümleniz bu olabilir.",
+    "sozA": "Muayene odasında karşılıklı konuşup gülümseyen hekim ve hasta",
+    "soz": [
+      { "b": "Önce söyleriz", "m": "Her adımdan önce ne yapacağımızı ve ne hissedeceğinizi anlatırız." },
+      { "b": "Mola isteyebilirsiniz", "m": "Tedavinin ortasında da ara veririz. Nedenini açıklamanız gerekmez." },
+      { "b": "İlk gün yalnızca konuşabiliriz", "m": "Hazır hissetmiyorsanız ilk randevuda işlem yapmayız." }
+    ]
   },
   "tedavi": {
-    "plak": { "ad": "Şeffaf plak", "m": "Çapraşık ya da aralıklı dişleri, çıkarılabilen şeffaf plaklarla düzeltir.", "harita": "Plak tüm dişleri sarar. Her yeni plakta seçili dişler çok az hareket eder." },
-    "implant": { "ad": "İmplant", "m": "Eksik bir dişin yerine, çene kemiğine yerleştirilen kök ve üzerine diş yapılır.", "harita": "Tek bir eksik diş işaretli. Yanındaki dişlere dokunulmaz." },
-    "kanal": { "ad": "Kanal tedavisi", "m": "İltihaplanan dişin içi temizlenir ve diş yerinde kalır.", "harita": "Arkadaki azı dişi işaretli. Amaç dişi çekmeden kurtarmaktır." },
-    "dolgu": { "ad": "Estetik dolgu", "m": "Çürük temizlenir, boşluk diş renginizle aynı tonda doldurulur.", "harita": "Öndeki iki diş işaretli. Dolgu rengi, renk skalasıyla seçilir." }
+    "plak": { "ad": "Şeffaf plak", "m": "Çapraşık ya da aralıklı dişleri, çıkarılabilen şeffaf plaklarla düzeltir.", "harita": "Plak tüm dişleri sarar. Her yeni plakta seçili dişler çok az hareket eder.", "sure": "Genellikle 6–18 ay", "his": "Her yeni plakta birkaç gün baskı", "sonra": "Dişler yerinde kalsın diye pekiştirme plağı takılır" },
+    "implant": { "ad": "İmplant", "m": "Eksik bir dişin yerine, çene kemiğine yerleştirilen kök ve üzerine diş yapılır.", "harita": "Tek bir eksik diş işaretli. Yanındaki dişlere dokunulmaz.", "sure": "Genellikle 3–6 ay, birkaç randevu", "his": "İşlem uyuşturularak yapılır, sonra birkaç gün hassasiyet olabilir", "sonra": "Kendi dişiniz gibi fırçalanır, düzenli kontrol ister", "cizim": "Çene kesitinde implant: mavi vida kemiğin içinde, üzerinde diş" },
+    "kanal": { "ad": "Kanal tedavisi", "m": "İltihaplanan dişin içi temizlenir ve diş yerinde kalır.", "harita": "Arkadaki azı dişi işaretli. Amaç dişi çekmeden kurtarmaktır.", "sure": "Genellikle 1–3 randevu", "his": "Diş uyuşturulur, sonra birkaç gün hassasiyet olabilir", "sonra": "Azı dişlerine çoğunlukla kaplama önerilir", "cizim": "Çene kesitinde azı dişi: köklerin içindeki kanallar mavi" },
+    "dolgu": { "ad": "Estetik dolgu", "m": "Çürük temizlenir, boşluk diş renginizle aynı tonda doldurulur.", "harita": "Öndeki iki diş işaretli. Dolgu rengi, renk skalasıyla seçilir.", "sure": "Genellikle tek randevu", "his": "Gerekirse diş uyuşturulur, kısa süre soğuğa hassasiyet olabilir", "sonra": "Uyuşukluk geçince yemek yiyebilirsiniz", "cizim": "Çene kesitinde ön diş: köşesindeki dolgu mavi" }
   },
   "aligners": {
     "title": "Şeffaf plak tedavisi | Azı Akıllı Diş Kliniği",
@@ -93,7 +116,28 @@
       { "b": "Plağımı kaybedersem ne yaparım?", "m": "Beklemeden kliniği arayın. Hekiminiz önceki ya da sonraki plağa geçmenizi isteyebilir." }
     ],
     "ctaB": "Size uygun mu, birlikte bakalım",
-    "ctaM": "Muayenede tarama yapılır ve olası sonuç tablette gösterilir."
+    "ctaM": "Muayenede tarama yapılır ve olası sonuç tablette gösterilir.",
+    "asamaB": "Dişler plak plak yerine gelir",
+    "asamaM": "Kaydırıcıyı çekin. Kesik çizgiler dişlerin gideceği yeri gösterir.",
+    "asamaE": "Tedavinin neresindesiniz?",
+    "asamaBas": "Başlangıç",
+    "asamaSon": "Son plak",
+    "asamaL": "Baştan oynatın",
+    "asamaA": "Üst çenede sıkışık duran dişlerin plaklarla düzgün sıraya gelişi",
+    "evre": ["Dişler sıkışık. Tarama bu hâli kaydeder.", "İlk plaklar en çok dönmüş dişleri çevirir.", "Yer açıldıkça ön dişler sıraya girer.", "Dişler yerinde. Sırada pekiştirme plağı var."],
+    "asamaNot": "Temsili çizimdir. Plak sayısı kişiye göre değişir.",
+    "farkB": "Şeffaf plak mı, tel mi?",
+    "farkM": "İkisi de dişleri düzeltir. Hangisinin size uyduğuna muayeneden sonra birlikte bakarız.",
+    "farkK": "Karşılaştırma",
+    "farkP": "Şeffaf plak",
+    "farkT": "Tel",
+    "fark": [
+      { "b": "Görünüm", "p": "Yakından bakınca fark edilir", "t": "Dişlerin üzerinde görünür" },
+      { "b": "Yemek", "p": "Plağı çıkarır, istediğinizi yersiniz", "t": "Sert ve yapışkan yiyeceklerden kaçınırsınız" },
+      { "b": "Fırçalama", "p": "Plak çıkınca her zamanki gibi", "t": "Tellerin çevresi daha çok zaman ister" },
+      { "b": "Sizden beklenen", "p": "Günde 20–22 saat takmak", "t": "Kontrollere düzenli gelmek" },
+      { "b": "Karmaşık durumlar", "p": "Her zaman yeterli olmayabilir", "t": "Daha çok durumda kullanılabilir" }
+    ]
   },
   "smart": {
     "title": "Akıllı klinik: tablette tedavi planı | Azı",
@@ -118,7 +162,17 @@
     "veriB": "Görüntüleriniz size aittir",
     "veriM": "Sağlık verisi özel nitelikli kişisel veridir. Görüntüleriniz açık rızanız olmadan paylaşılmaz. İstediğinizde bir kopyasını alabilirsiniz.",
     "ctaB": "Planınızı birlikte çıkaralım",
-    "ctaM": "İlk görüşmede tarama yapılır, sorularınız yanıtlanır."
+    "ctaM": "İlk görüşmede tarama yapılır, sorularınız yanıtlanır.",
+    "ornek": { "b": "Tedavi planı", "etiket": "Örnek", "harita": "Diş haritasında arkadaki azı dişi işaretli", "dis": "Sol arkadaki azı dişi", "sorun": "Çürük dişin sinirine ulaşmış.", "secB": "Seçenekler", "randevuB": "Randevular", "ucretB": "Ücret", "ucret": "Muayeneden sonra buraya yazılır", "oneri": "Hekimin önerisi" },
+    "secenek": [
+      { "b": "Kanal tedavisi", "m": "Diş yerinde kalır. Üç randevu sürer." },
+      { "b": "Çekim ve implant", "m": "Diş alınır. Tamamlanması aylar sürer." }
+    ],
+    "randevu": [
+      { "b": "Kanallar temizlenir", "m": "Yaklaşık 60 dakika" },
+      { "b": "Kaplama için tarama", "m": "Yaklaşık 30 dakika" },
+      { "b": "Kaplama takılır", "m": "Yaklaşık 30 dakika" }
+    ]
   },
   "contact": {
     "title": "İletişim ve randevu | Azı Akıllı Diş Kliniği",
@@ -152,7 +206,14 @@
     "adres": "Örnek Mahallesi, Deneme Sokak No: 1, Antalya",
     "epostaB": "E-posta (örnek)",
     "acilB": "Acil durumda",
-    "acil": "Yüzde hızla artan şişlik, nefes almada zorluk ya da durmayan kanama varsa 112’yi arayın."
+    "acil": "Yüzde hızla artan şişlik, nefes almada zorluk ya da durmayan kanama varsa 112’yi arayın.",
+    "gun": "Uygun gün (isteğe bağlı)",
+    "zaman": "Uygun saat (isteğe bağlı)",
+    "farketmez": "Fark etmez",
+    "gunKisa": "Gün",
+    "zamanKisa": "Saat",
+    "gunler": { "pzt": "Pazartesi", "sal": "Salı", "car": "Çarşamba", "per": "Perşembe", "cum": "Cuma", "cmt": "Cumartesi" },
+    "zamanlar": { "sabah": "Sabah", "ogle": "Öğle", "ogleden-sonra": "Öğleden sonra" }
   },
   "yok": {
     "title": "Sayfa bulunamadı | Azı",
