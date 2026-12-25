@@ -14,8 +14,9 @@ const ortak = { id: ad, name: ad, required: zorunlu, 'aria-describedby': `${ipuc
 <style>
   .alan { display: grid; gap: .375rem; }
   label { font-weight: 600; }
-  input:not([type='checkbox']), select, textarea { width: 100%; min-height: 3rem; padding: .625rem .875rem; border: 1.5px solid #78839a; border-radius: var(--kose-kucuk); background: var(--beyaz); color: var(--murekkep); font: var(--govde); transition: border-color .2s; }
+  input:not([type='checkbox']), select, textarea { width: 100%; min-height: 3rem; padding: .625rem .875rem; border: 1.5px solid var(--alan-cizgi); border-radius: var(--kose-kucuk); background: var(--beyaz); color: var(--murekkep); font: var(--govde); transition: border-color .2s; }
   input:hover, select:hover, textarea:hover { border-color: var(--murekkep); }
+  select { appearance: none; padding-right: 2.5rem; background: linear-gradient(45deg, transparent 50%, var(--kobalt) 50%) right 1.375rem center / .4rem .4rem no-repeat, linear-gradient(135deg, var(--kobalt) 50%, transparent 50%) right 1rem center / .4rem .4rem no-repeat, var(--beyaz); }
   textarea { resize: vertical; }
   [aria-invalid='true'] { border-color: var(--hata) !important; }
   .kutu { display: flex; gap: .75rem; align-items: flex-start; min-height: 2.75rem; padding-block: .5rem; font-weight: 400; cursor: pointer; }
