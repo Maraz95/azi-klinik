@@ -82,6 +82,20 @@ async function davranis() {
   bekle(await s.locator('#slayt-2').evaluate((e) => e.classList.contains('secili') && !e.inert), 'slider değişmedi');
   await s.locator('.plan input[value=dolgu]').check();
   bekle(await s.locator('[data-p=dolgu]').isVisible() && !(await s.locator('[data-p=implant]').isVisible()), 'diş haritası değişmedi');
+  bekle(await s.locator('.plan input').count() === await s.locator('.aciklama dl').count(), 'her tedavinin bilgisi yok');
+  // Hızlı randevu: seçimler iletişim formuna taşınır
+  await s.locator('.hizli #konu').selectOption('kanal'); await s.locator('.hizli #gun').selectOption('cum'); await s.locator('.hizli #zaman').selectOption('sabah');
+  await s.locator('.hizli [type=submit]').click(); await s.waitForURL(/iletisim/);
+  bekle((await Promise.all(['konu', 'gun', 'zaman'].map((x) => s.locator('#' + x).inputValue()))).join() === 'kanal,cum,sabah', 'hızlı randevu seçimleri forma taşınmadı');
+  // Plak kaydırıcısı: klavyeyle sona gider, düğmeyle baştan oynar
+  await s.goto(kok + '/tedaviler/seffaf-plak');
+  const k = () => s.locator('[data-asama]').evaluate((e) => +e.style.getPropertyValue('--k'));
+  bekle(await k() === 1, 'plak çizimi baştan başlamıyor');
+  await s.locator('#asama').focus(); await s.keyboard.press('End');
+  bekle(await k() === 0, 'plak kaydırıcısı klavyeyle çalışmıyor');
+  await s.locator('[data-asama] button').click(); await s.waitForTimeout(700);
+  bekle(await k() > 0.5, 'plak çizimi baştan oynamıyor');
+  await s.waitForTimeout(3000); bekle(await k() === 0, 'plak çizimi sona gelmedi');
   // Form: önce boş, sonra doğru
   await s.goto(kok + '/iletisim?konu=implant');
   bekle(await s.locator('#konu').inputValue() === 'implant', 'konu adresten seçilmedi');
