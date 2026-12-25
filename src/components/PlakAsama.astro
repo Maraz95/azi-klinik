@@ -1,0 +1,88 @@
+---
+// Plak plak ilerleme: kaydırıcı --k değerini 1'den (sıkışık) 0'a (düzgün) indirir, dişler CSS ile yerine kayar.
+import { disler, A, B, M, N } from '../lib/disler';
+import { metin } from '../i18n';
+const { dil } = Astro.props;
+const t = metin[dil].aligners;
+// Her dişin başlangıçtaki kayması: yana, içe/dışa (px) ve dönüş (derece)
+const bas = [[0, 0, 0], [0, 1, 2], [1, -2, -4], [3, 4, 9], [-4, -9, -16], [6, 8, 20], [-8, 11, -13], [7, -12, 21], [-5, 8, -18], [8, -13, 13], [-6, 9, -17], [5, -7, 14], [-3, 4, -8], [0, -2, 4], [0, 1, -2], [0, 0, 0]];
+---
+<div class="asama" data-asama style="--k:1">
+  <div class="anlat">
+    <h2>{t.asamaB}</h2>
+    <p>{t.asamaM}</p>
+    <label for="asama">{t.asamaE}</label>
+    <input id="asama" type="range" min="0" max="100" value="0" aria-describedby="asama-evre" />
+    <div class="uc" aria-hidden="true"><span>{t.asamaBas}</span><span>{t.asamaSon}</span></div>
+    <p class="evre" id="asama-evre" aria-live="polite" data-evre={JSON.stringify(t.evre)}>{t.evre[0]}</p>
+    <button class="btn ikincil" type="button">{t.asamaL}</button>
+  </div>
+  <div class="ekran">
+    <svg class="harita" viewBox="0 0 480 344" role="img" aria-label={t.asamaA}>
+      <path class="plak" d={`M${M - A} ${N - 8}A${A} ${B} 0 0 1 ${M + A} ${N - 8}`} />
+      {disler.map((d) => <rect class="hedef" x={-d.g / 2} y={-d.h / 2} width={d.g} height={d.h} rx={d.azi ? 13 : 11} transform={`translate(${d.x} ${d.y}) rotate(${d.aci})`} />)}
+      {disler.map((d) => (
+        <g transform={`translate(${d.x} ${d.y}) rotate(${d.aci})`}>
+          <g class="oynar" style={`--x:${bas[d.i][0]};--y:${bas[d.i][1]};--r:${bas[d.i][2]}`}>
+            <rect x={-d.g / 2} y={-d.h / 2} width={d.g} height={d.h} rx={d.azi ? 13 : 11} />
+            {d.azi && <path d={`M${-d.g / 4} 0H${d.g / 4}M0 ${-d.h / 4}V${d.h / 4}`} />}
+          </g>
+        </g>
+      ))}
+    </svg>
+    <p class="not">{t.asamaNot}</p>
+  </div>
+</div>
+<style>
+  .asama { display: grid; gap: var(--b4) var(--aralik); }
+  h2 { margin: 0 0 var(--b1); } p { margin: 0 0 var(--b3); max-width: 44ch; }
+  label { font-weight: 600; }
+  input { appearance: none; display: block; width: 100%; height: 3.5rem; margin: var(--b1) 0 0; background: none; cursor: grab; }
+  input:active { cursor: grabbing; }
+  input::-webkit-slider-runnable-track { height: .75rem; border-radius: var(--kose-hap); background: linear-gradient(90deg, var(--kobalt) calc((1 - var(--k)) * 100%), var(--skala-2) 0); }
+  input::-moz-range-track { height: .75rem; border-radius: var(--kose-hap); background: linear-gradient(90deg, var(--kobalt) calc((1 - var(--k)) * 100%), var(--skala-2) 0); }
+  input::-webkit-slider-thumb { appearance: none; width: 2.75rem; height: 3.25rem; margin-top: -1.25rem; border: 3px solid var(--beyaz); border-radius: var(--kose-dis); background: var(--kobalt); transition: background-color .2s; }
+  input::-moz-range-thumb { width: 2.75rem; height: 3.25rem; box-sizing: border-box; border: 3px solid var(--beyaz); border-radius: var(--kose-dis); background: var(--kobalt); }
+  input:hover::-webkit-slider-thumb { background: var(--kobalt-koyu); }
+  .uc { display: flex; justify-content: space-between; margin-top: .25rem; font: var(--kucuk); color: var(--gri); }
+  .evre { min-height: 3.25rem; margin: var(--b3) 0; font-weight: 600; }
+  .ekran { background: var(--murekkep); border-radius: 1.25rem; padding: var(--b4) var(--b3) var(--b3); }
+  svg { max-width: 36rem; margin-inline: auto; }
+  .plak { fill: none; stroke: var(--beyaz); stroke-opacity: .13; stroke-width: 76; stroke-linecap: round; }
+  .hedef { fill: none; stroke: var(--skala-3); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: calc(var(--k) * .9 + .1); }
+  .oynar { transform: translate(calc(var(--x) * var(--k) * 1px), calc(var(--y) * var(--k) * 1px)) rotate(calc(var(--r) * var(--k) * 1deg)); }
+  .oynar rect { fill: var(--skala-1); stroke: var(--skala-3); stroke-width: 1.5; }
+  .oynar path { fill: none; stroke: var(--skala-3); stroke-width: 2.5; stroke-linecap: round; }
+  .not { margin: var(--b2) 0 0; font: var(--kucuk); color: var(--koyu-yazi); }
+  @media (min-width: 64rem) {
+    .asama { grid-template-columns: repeat(12, 1fr); align-items: center; }
+    .anlat { grid-column: 1 / 6; padding-right: var(--b3); } .ekran { grid-column: 6 / 13; padding: var(--b6) var(--b6) var(--b3); }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-asama]').forEach((kok) => {
+    const cubuk = kok.querySelector('input')!, evre = kok.querySelector<HTMLElement>('.evre')!;
+    const yazilar: string[] = JSON.parse(evre.dataset.evre!);
+    const sakin = matchMedia('(prefers-reduced-motion: reduce)');
+    let kare = 0;
+    function goster(p: number) {
+      kok.style.setProperty('--k', String(1 - p / 100));
+      const y = yazilar[p >= 100 ? 3 : p >= 55 ? 2 : p > 5 ? 1 : 0];
+      if (evre.textContent !== y) evre.textContent = y;
+    }
+    function oynat() {
+      cancelAnimationFrame(kare);
+      if (sakin.matches) { cubuk.value = '100'; return goster(100); }
+      const ilk = performance.now();
+      const adim = (an: number) => {
+        const s = Math.min((an - ilk) / 3200, 1), p = 100 * (s < .5 ? 2 * s * s : 1 - (2 - 2 * s) ** 2 / 2);
+        cubuk.value = String(p); goster(p);
+        if (s < 1) kare = requestAnimationFrame(adim);
+      };
+      kare = requestAnimationFrame(adim);
+    }
+    cubuk.addEventListener('input', () => { cancelAnimationFrame(kare); goster(+cubuk.value); });
+    kok.querySelector('button')!.addEventListener('click', oynat);
+    goster(+cubuk.value); // geri tuşuyla dönülünce tarayıcı eski değeri korur
+  });
+</script>

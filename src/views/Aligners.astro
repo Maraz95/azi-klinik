@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Steps from '../components/Steps.astro';
+import PlakAsama from '../components/PlakAsama.astro';
 import Cta from '../components/Cta.astro';
 import { metin, yollar } from '../i18n';
 import eldiven from '../assets/plak-eldiven.jpg';
@@ -20,11 +21,19 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
     <h2 class="kisa">{t.bilgiB}</h2>
     <dl>{t.bilgi.map((b) => <div><dt>{b.b}</dt><dd>{b.m}</dd></div>)}</dl>
   </section>
-  <section class="bolum kap uygun">
+  <section class="bolum kap"><PlakAsama dil={dil} /></section>
+  <section class="ton bolum"><div class="kap uygun">
     <Image src={tarayici} alt={t.alt2} class="foto" widths={[400, 640, 900]} sizes="(min-width: 64rem) 490px, 94vw" quality={62} />
     <div><h2>{t.uygunB}</h2><ul>{t.uygun.map((u) => <li>{u}</li>)}</ul><p>{t.uygunNot}</p></div>
-  </section>
+  </div></section>
   <section class="beyaz bolum" id="adimlar"><div class="kap"><h2 class="ara">{t.adimB}</h2><Steps adimlar={t.adim} /></div></section>
+  <section class="bolum kap fark">
+    <div class="fark-bas"><h2>{t.farkB}</h2><p>{t.farkM}</p></div>
+    <table role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="gizli">{t.farkK}</span></th><th role="columnheader" scope="col">{t.farkP}</th><th role="columnheader" scope="col">{t.farkT}</th></tr></thead>
+      <tbody role="rowgroup">{t.fark.map((f) => <tr role="row"><th role="rowheader" scope="row">{f.b}</th><td role="cell">{f.p}</td><td role="cell">{f.t}</td></tr>)}</tbody>
+    </table>
+  </section>
   <section class="bolum kap sss">
     <h2>{t.sssB}</h2>
     <div>{t.sss.map((s) => <details><summary>{s.b}</summary><p>{s.m}</p></details>)}</div>
@@ -47,6 +56,15 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
   .uygun li { position: relative; padding: .5rem 0 .5rem 2rem; }
   .uygun li::before { content: ''; position: absolute; left: 0; top: .8rem; width: .875rem; height: 1.125rem; border-radius: .1875rem .1875rem .4375rem .4375rem; background: var(--skala-3); }
   .uygun p { margin: 0; color: var(--gri); }
+  .ton { background: var(--skala-1); }
+  .fark { display: grid; gap: var(--b4) var(--aralik); padding-bottom: 0; }
+  .fark-bas p { margin: 0; max-width: 44ch; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  thead, tbody { display: block; }
+  tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--b2); }
+  thead tr { position: sticky; top: 4.5rem; background: var(--mine); } thead th { font: var(--h3); padding-block: .75rem; } thead th:first-child { position: absolute; }
+  tbody tr { padding-block: var(--b2); border-top: 1.5px solid var(--cizgi); } tbody tr:last-child { border-bottom: 1.5px solid var(--cizgi); }
+  tbody th { grid-column: 1 / -1; padding: 0 0 .25rem; color: var(--gri); font: var(--kucuk); font-weight: 600; } td { padding: 0; } td:nth-child(2) { font-weight: 600; }
   .beyaz { background: var(--beyaz); } .ara { margin-bottom: var(--b6); }
   .sss { display: grid; gap: var(--b3) var(--aralik); }
   details { border-top: 1.5px solid var(--cizgi); } details:last-child { border-bottom: 1.5px solid var(--cizgi); }
@@ -62,6 +80,9 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
     .yazi { grid-column: 1 / 7; padding-right: var(--b4); } .tepe .foto { grid-column: 7 / 13; }
     dl { grid-template-columns: repeat(4, 1fr); }
     .uygun .foto { grid-column: 1 / 6; } .uygun > div { grid-column: 7 / 13; }
+    .fark { grid-template-columns: repeat(12, 1fr); } .fark-bas { grid-column: 1 / 5; padding-right: var(--b3); } table { grid-column: 5 / 13; }
+    tr { grid-template-columns: 1fr 1.4fr 1.4fr; column-gap: var(--aralik); } thead tr { position: static; } thead th:first-child { position: static; }
+    tbody th { grid-column: auto; padding: 0; font: var(--govde); }
     .sss h2 { grid-column: 1 / 5; } .sss > div { grid-column: 5 / 13; }
   }
 </style>
