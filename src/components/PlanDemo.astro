@@ -1,7 +1,7 @@
 ---
 // Tedavi seçilince ilgili dişler ve o tedavinin bilgileri görünür. JavaScript gerekmez, :has() yeterli.
 import ToothChart from './ToothChart.astro';
-import { metin, tedaviler } from '../i18n';
+import { metin, yollar, tedaviler, tedaviSayfa } from '../i18n';
 const { dil } = Astro.props;
 const t = metin[dil];
 ---
@@ -24,6 +24,7 @@ const t = metin[dil];
             <div><dt>{t.home.hisB}</dt><dd>{t.tedavi[k].his}</dd></div>
             <div><dt>{t.home.sonraB}</dt><dd>{t.tedavi[k].sonra}</dd></div>
           </dl>
+          <a class="link" href={yollar[tedaviSayfa[k]][dil]}>{t.home.tedDetay}<span class="gizli">: {t.tedavi[k].ad}</span></a>
         </div>
       ))}
     </div>
@@ -46,6 +47,7 @@ const t = metin[dil];
   h3, .aciklama p, dl, dd { margin: 0; } .aciklama p { margin: var(--b1) 0 var(--b3); }
   dl div { padding-block: .75rem; border-top: 1px solid var(--koyu-cizgi); }
   dt { font: var(--kucuk); color: var(--koyu-yazi); } dd { font-weight: 600; line-height: 1.4; }
+  .ekran .link { color: var(--skala-2); } .ekran .link:hover { color: var(--beyaz); } .ekran .link:focus-visible { outline-color: var(--skala-2); }
   .plan-not { margin: var(--b2) 0 0; font: var(--kucuk); color: var(--gri); }
   .plan:has([value='plak']:checked) [data-p='plak'], .plan:has([value='implant']:checked) [data-p='implant'],
   .plan:has([value='kanal']:checked) [data-p='kanal'], .plan:has([value='dolgu']:checked) [data-p='dolgu'] { visibility: visible; opacity: 1; }

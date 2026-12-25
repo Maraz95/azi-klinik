@@ -1,9 +1,8 @@
 ---
-import { metin, yollar, sayfalar, tedaviler } from '../i18n';
+import { metin, yollar, sayfalar, tedaviler, tedaviSayfa } from '../i18n';
 import Logo from './Logo.astro';
 const { dil } = Astro.props;
 const t = metin[dil], c = t.contact;
-const tedaviYolu = (k: string) => (k === 'plak' ? yollar.aligners[dil] : `${yollar.contact[dil]}?konu=${k}`);
 ---
 <footer class="alt">
   <div class="kap izgara">
@@ -14,7 +13,7 @@ const tedaviYolu = (k: string) => (k === 'plak' ? yollar.aligners[dil] : `${yoll
     </nav>
     <nav aria-labelledby="alt-tedavi">
       <h2 id="alt-tedavi">{t.genel.tedaviler}</h2>
-      <ul>{tedaviler.map((k) => <li><a href={tedaviYolu(k)}>{t.tedavi[k].ad}</a></li>)}</ul>
+      <ul>{tedaviler.map((k) => <li><a href={yollar[tedaviSayfa[k]][dil]}>{t.tedavi[k].ad}</a></li>)}</ul>
     </nav>
     <div class="bilgi">
       <h2>{c.saatB}</h2>

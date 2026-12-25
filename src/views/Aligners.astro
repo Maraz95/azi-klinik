@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Steps from '../components/Steps.astro';
 import PlakAsama from '../components/PlakAsama.astro';
+import Sss from '../components/Sss.astro';
 import Cta from '../components/Cta.astro';
 import { metin, yollar } from '../i18n';
 import eldiven from '../assets/plak-eldiven.jpg';
@@ -34,10 +35,7 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
       <tbody role="rowgroup">{t.fark.map((f) => <tr role="row"><th role="rowheader" scope="row">{f.b}</th><td role="cell">{f.p}</td><td role="cell">{f.t}</td></tr>)}</tbody>
     </table>
   </section>
-  <section class="bolum kap sss">
-    <h2>{t.sssB}</h2>
-    <div>{t.sss.map((s) => <details><summary>{s.b}</summary><p>{s.m}</p></details>)}</div>
-  </section>
+  <Sss baslik={t.sssB} sorular={t.sss} />
   <Cta dil={dil} baslik={t.ctaB} yazi={t.ctaM} />
 </Base>
 <style>
@@ -66,16 +64,9 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
   tbody tr { padding-block: var(--b2); border-top: 1.5px solid var(--cizgi); } tbody tr:last-child { border-bottom: 1.5px solid var(--cizgi); }
   tbody th { grid-column: 1 / -1; padding: 0 0 .25rem; color: var(--gri); font: var(--kucuk); font-weight: 600; } td { padding: 0; } td:nth-child(2) { font-weight: 600; }
   .beyaz { background: var(--beyaz); } .ara { margin-bottom: var(--b6); }
-  .sss { display: grid; gap: var(--b3) var(--aralik); }
-  details { border-top: 1.5px solid var(--cizgi); } details:last-child { border-bottom: 1.5px solid var(--cizgi); }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--b2); min-height: 4rem; font: var(--h3); cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: ''; flex: none; width: .625rem; height: .625rem; margin-right: .25rem; border: solid var(--kobalt); border-width: 0 2.5px 2.5px 0; transform: translateY(-.125rem) rotate(45deg); transition: transform .3s var(--yumusak); }
-  details[open] summary::after { transform: translateY(.125rem) rotate(225deg); }
-  details p { margin: 0 0 var(--b3); max-width: 62ch; }
   @media (min-width: 48rem) { dl { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 64rem) {
-    .tepe, .uygun, .sss { grid-template-columns: repeat(12, 1fr); }
+    .tepe, .uygun { grid-template-columns: repeat(12, 1fr); }
     .tepe { align-items: center; padding-block: var(--b6) var(--b8); }
     .yazi { grid-column: 1 / 7; padding-right: var(--b4); } .tepe .foto { grid-column: 7 / 13; }
     dl { grid-template-columns: repeat(4, 1fr); }
@@ -83,6 +74,5 @@ const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) =
     .fark { grid-template-columns: repeat(12, 1fr); } .fark-bas { grid-column: 1 / 5; padding-right: var(--b3); } table { grid-column: 5 / 13; }
     tr { grid-template-columns: 1fr 1.4fr 1.4fr; column-gap: var(--aralik); } thead tr { position: static; } thead th:first-child { position: static; }
     tbody th { grid-column: auto; padding: 0; font: var(--govde); }
-    .sss h2 { grid-column: 1 / 5; } .sss > div { grid-column: 5 / 13; }
   }
 </style>

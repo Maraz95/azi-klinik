@@ -1,0 +1,56 @@
+---
+// İmplant, kanal ve dolgu sayfaları aynı düzeni paylaşır; k hangi tedavi olduğunu söyler.
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import TedaviAsama from '../components/TedaviAsama.astro';
+import Sss from '../components/Sss.astro';
+import Cta from '../components/Cta.astro';
+import { metin, yollar, tedaviler, tedaviSayfa } from '../i18n';
+const { dil, k } = Astro.props;
+const m = metin[dil], g = m.sayfa, t = g[k], bilgi = m.tedavi[k];
+const veri = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sss.map((s) => ({ '@type': 'Question', name: s.b, acceptedAnswer: { '@type': 'Answer', text: s.m } })) }];
+---
+<Base dil={dil} sayfa={k} title={t.title} desc={t.desc} veri={veri}>
+  <section class="kap tepe">
+    <div class="yazi"><h1>{t.h1}</h1><p>{t.giris}</p><div class="dugmeler"><Button href={`${yollar.contact[dil]}?konu=${k}`}>{m.genel.randevu}</Button><Button href="#asamalar" tur="ikincil">{g.adimL}</Button></div></div>
+    <dl>
+      <div><dt>{m.home.sureB}</dt><dd>{bilgi.sure}</dd></div>
+      <div><dt>{m.home.hisB}</dt><dd>{bilgi.his}</dd></div>
+      <div><dt>{m.home.sonraB}</dt><dd>{bilgi.sonra}</dd></div>
+    </dl>
+  </section>
+  <section class="ton bolum" id="asamalar"><TedaviAsama dil={dil} k={k} /></section>
+  <section class="bolum kap iki">
+    <div><h2>{g.neB}</h2><ul>{t.ne.map((x) => <li>{x}</li>)}</ul></div>
+    <div><h2>{g.bakimB}</h2><ul>{t.bakim.map((x) => <li>{x}</li>)}</ul></div>
+  </section>
+  <div class="beyaz"><Sss baslik={g.sssB} sorular={t.sss} /></div>
+  <section class="bolum kap">
+    <h2>{g.digerB}</h2>
+    <ul class="diger">{tedaviler.filter((x) => x !== k).map((x) => <li><a href={yollar[tedaviSayfa[x]][dil]}><b>{m.tedavi[x].ad}</b><span>{m.tedavi[x].m}</span></a></li>)}</ul>
+  </section>
+  <Cta dil={dil} baslik={t.cta} yazi={m.home.ctaM} />
+</Base>
+<style>
+  h1, h2 { margin: 0 0 var(--b2); }
+  .tepe { display: grid; gap: var(--b4) var(--aralik); padding-block: var(--b4) var(--b6); }
+  .yazi p { margin: 0 0 var(--b3); max-width: 46ch; }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: var(--b1); }
+  dl { margin: 0; padding: var(--b1) var(--b3); border-radius: 1.25rem; background: var(--murekkep); color: var(--beyaz); }
+  dl div { padding-block: var(--b2); } dl div + div { border-top: 1px solid var(--koyu-cizgi); }
+  dt { color: var(--koyu-yazi); font: var(--kucuk); } dd { margin: .125rem 0 0; font-weight: 600; }
+  .ton { background: var(--skala-1); scroll-margin-top: 4.5rem; } .beyaz { background: var(--beyaz); }
+  .iki { display: grid; gap: var(--b6) var(--aralik); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .iki li { position: relative; padding: .75rem 0 .75rem 2rem; border-top: 1.5px solid var(--cizgi); }
+  .iki li::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: .875rem; height: 1.125rem; border-radius: .1875rem .1875rem .4375rem .4375rem; background: var(--skala-3); }
+  .diger { display: grid; gap: var(--b2) var(--aralik); }
+  .diger a { display: block; height: 100%; padding: var(--b3); border: 1.5px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); color: inherit; text-decoration: none; transition: border-color .2s; }
+  .diger a:hover { border-color: var(--kobalt); } .diger a:hover b { text-decoration: underline; text-underline-offset: .2em; }
+  .diger b { display: block; margin-bottom: .25rem; font: var(--h3); color: var(--kobalt); }
+  @media (min-width: 64rem) {
+    .tepe { grid-template-columns: repeat(12, 1fr); align-items: center; padding-block: var(--b8); }
+    .yazi { grid-column: 1 / 8; padding-right: var(--b4); } dl { grid-column: 8 / 13; padding: var(--b2) var(--b4); }
+    .iki { grid-template-columns: 1fr 1fr; column-gap: var(--b8); } .diger { grid-template-columns: repeat(3, 1fr); margin-top: var(--b4); }
+  }
+</style>

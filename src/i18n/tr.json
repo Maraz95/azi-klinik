@@ -19,9 +19,9 @@
   },
   "nav": {
     "home": "Ana sayfa",
-    "aligners": "Şeffaf plak",
     "smart": "Akıllı klinik",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "tedaviler": "Tedaviler"
   },
   "home": {
     "title": "Azı Akıllı Diş Kliniği | Tedavinizi önceden görün",
@@ -50,7 +50,6 @@
     "tedB": "Tedaviler",
     "tedM": "Her tedavi aynı biçimde başlar: tarama yapılır, plan tablette anlatılır, karar size kalır.",
     "tedLink": "Tedaviyi inceleyin",
-    "tedRandevu": "Randevu isteyin",
     "ziyB": "İlk ziyaretiniz nasıl geçer?",
     "ziyaret": [
       { "b": "Dinleriz", "m": "Şikâyetinizi ve varsa çekindiğiniz şeyleri konuşuruz." },
@@ -75,7 +74,14 @@
       { "b": "Önce söyleriz", "m": "Her adımdan önce ne yapacağımızı ve ne hissedeceğinizi anlatırız." },
       { "b": "Mola isteyebilirsiniz", "m": "Tedavinin ortasında da ara veririz. Nedenini açıklamanız gerekmez." },
       { "b": "İlk gün yalnızca konuşabiliriz", "m": "Hazır hissetmiyorsanız ilk randevuda işlem yapmayız." }
-    ]
+    ],
+    "tedDetay": "Aşamaları görün",
+    "k1b": "Örnek plan",
+    "k1m": "Kanal tedavisi, üç randevu",
+    "k2b": "Günde 20–22 saat",
+    "k2m": "Yemekte çıkar, sonra yine takılır",
+    "k3b": "Hafta içi 09.00–19.00",
+    "k3m": "Cumartesi 10.00–15.00"
   },
   "tedavi": {
     "plak": { "ad": "Şeffaf plak", "m": "Çapraşık ya da aralıklı dişleri, çıkarılabilen şeffaf plaklarla düzeltir.", "harita": "Plak tüm dişleri sarar. Her yeni plakta seçili dişler çok az hareket eder.", "sure": "Genellikle 6–18 ay", "his": "Her yeni plakta birkaç gün baskı", "sonra": "Dişler yerinde kalsın diye pekiştirme plağı takılır" },
@@ -222,5 +228,76 @@
     "m": "Aradığınız sayfa taşınmış ya da hiç var olmamış. Ana sayfadan devam edebilirsiniz.",
     "link": "Ana sayfaya dön",
     "harita": "Bir dişi eksik diş haritası"
+  },
+  "sayfa": {
+    "asamaB": "Dişin içinde adım adım",
+    "asamaM": "Bir aşama seçin, çizimde ne değiştiğini görün.",
+    "asamaSec": "Aşama seçin",
+    "asamaNot": "Temsili çizimdir. Mavi, o aşamada yapılan işi gösterir.",
+    "neB": "Ne zaman gerekir?",
+    "bakimB": "Sonrasında",
+    "sssB": "Sık sorulanlar",
+    "digerB": "Diğer tedaviler",
+    "adimL": "Aşamaları görün",
+    "implant": {
+      "title": "İmplant tedavisi | Azı Akıllı Diş Kliniği",
+      "desc": "İmplant nasıl yapılır, ne kadar sürer, ne hissedersiniz? Aşamaları diş kesiti üzerinde görün.",
+      "h1": "İmplant tedavisi",
+      "giris": "Eksik dişin yerine, çene kemiğine küçük bir vida yerleştirilir. Kemik vidayı tuttuktan sonra üzerine diş takılır.",
+      "asama": [
+        { "b": "Muayene", "m": "Diş eksik. Taramayla kemiğin yeri ve kalınlığı ölçülür." },
+        { "b": "Vida yerleştirilir", "m": "Bölge uyuşturulur, vida kemiğe yerleştirilir." },
+        { "b": "Kemik kaynaşır", "m": "Kemik vidanın çevresinde sıkılaşır. Bu dönem genellikle birkaç ay sürer." },
+        { "b": "Diş takılır", "m": "Taramaya göre hazırlanan diş vidanın üzerine takılır." }
+      ],
+      "ne": ["Bir ya da birkaç dişiniz eksikse", "Yandaki sağlam dişlerin kesilmesini istemiyorsanız", "Çıkarılıp takılan bir protez kullanmak istemiyorsanız"],
+      "bakim": ["Kendi dişiniz gibi günde iki kez fırçalayın", "Diş aralarını her gün temizleyin", "Kontrollerinizi aksatmayın; sigara iyileşmeyi zorlaştırır"],
+      "sss": [
+        { "b": "Ağrır mı?", "m": "İşlem sırasında bölge uyuşuktur. Sonraki birkaç gün hassasiyet ve hafif şişlik olabilir." },
+        { "b": "Herkese yapılabilir mi?", "m": "Hayır. Kemik yapısı, genel sağlık ve kullanılan ilaçlar önemlidir. Kararı hekiminiz muayeneden sonra verir." },
+        { "b": "Bu sürede dişsiz mi kalırım?", "m": "Çoğu durumda geçici bir çözüm bulunur. Size uygun olanı planınızda yazarız." }
+      ],
+      "cta": "Eksik dişiniz için plan çıkaralım"
+    },
+    "kanal": {
+      "title": "Kanal tedavisi | Azı Akıllı Diş Kliniği",
+      "desc": "Kanal tedavisi nasıl yapılır, kaç randevu sürer, ağrır mı? Aşamaları diş kesiti üzerinde görün.",
+      "h1": "Kanal tedavisi",
+      "giris": "Dişin içindeki iltihaplı doku temizlenir ve boşluk doldurulur. Amaç, dişinizi çekmeden yerinde tutmaktır.",
+      "asama": [
+        { "b": "İltihap", "m": "Çürük dişin sinirine ulaşmış. Pembe bölge iltihaplı dokuyu gösterir." },
+        { "b": "Temizlik", "m": "Diş uyuşturulur, içindeki doku alınır ve kanallar yıkanır." },
+        { "b": "Dolum", "m": "Temizlenen kanallar sızdırmayacak biçimde doldurulur." },
+        { "b": "Kaplama", "m": "Zayıflayan diş çoğunlukla bir kaplamayla korunur." }
+      ],
+      "ne": ["Sıcak ya da soğuk ağrısı uzun sürüyorsa", "Isırınca ya da kendiliğinden zonklayan bir ağrı varsa", "Diş etinde şişlik oluşuyorsa"],
+      "bakim": ["Uyuşukluk geçmeden o tarafla çiğnemeyin", "Kaplama takılana kadar sert şeyler ısırmayın", "Ağrı artar ya da şişlik olursa hekiminizi arayın"],
+      "sss": [
+        { "b": "Ağrır mı?", "m": "Diş uyuşturulduğu için işlem çoğunlukla ağrısız geçer. Sonra birkaç gün hassasiyet olabilir." },
+        { "b": "Çektirsem daha kolay olmaz mı?", "m": "Kısa sürede öyle görünür. Ama çekilen dişin yeri genellikle ayrı bir tedavi ister. İki seçeneği planda yan yana görürsünüz." },
+        { "b": "Dişim sonra kırılır mı?", "m": "Kanal tedavisi gören azı dişleri kırılmaya daha açıktır. Kaplama bu yüzden önerilir." }
+      ],
+      "cta": "Dişinizi yerinde tutmaya bakalım"
+    },
+    "dolgu": {
+      "title": "Estetik dolgu | Azı Akıllı Diş Kliniği",
+      "desc": "Diş renginde dolgu nasıl yapılır, ne kadar sürer? Aşamaları diş kesiti üzerinde görün.",
+      "h1": "Estetik dolgu",
+      "giris": "Çürük temizlenir, boşluk dişinizle aynı renkte bir malzemeyle doldurulur. Çoğunlukla tek randevuda biter.",
+      "asama": [
+        { "b": "Çürük", "m": "Dişin köşesinde çürük var. Koyu bölge çürüğü gösterir." },
+        { "b": "Temizlik", "m": "Çürük kısım alınır, sağlam diş dokusu korunur." },
+        { "b": "Dolgu", "m": "Dolgu ince katmanlar hâlinde konur ve ışıkla sertleştirilir." },
+        { "b": "Renk ve cila", "m": "Renk skalasıyla seçilen ton dişle birleşir, yüzey cilalanır." }
+      ],
+      "ne": ["Dişte çürük ya da küçük bir kırık varsa", "Eski dolgu düşmüş ya da çevresi sızdırıyorsa", "Ön dişte görünen bir boşluk varsa"],
+      "bakim": ["Uyuşukluk geçince yemek yiyebilirsiniz", "Çay, kahve ve sigara dolgunun rengini zamanla değiştirebilir", "Isırınca yükseklik hissederseniz kliniği arayın"],
+      "sss": [
+        { "b": "Belli olur mu?", "m": "Ton, renk skalasıyla dişinize göre seçilir. Dikkatle bakılmadıkça genellikle fark edilmez." },
+        { "b": "Ne kadar dayanır?", "m": "Yerine, büyüklüğüne ve bakımınıza göre değişir. Kontrollerde durumuna bakılır." },
+        { "b": "Uyuşturmak şart mı?", "m": "Her zaman değil. Küçük çürüklerde gerekmeyebilir, isterseniz yine de uyuştururuz." }
+      ],
+      "cta": "Küçükken halledelim"
+    }
   }
 }

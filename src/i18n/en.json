@@ -19,9 +19,9 @@
   },
   "nav": {
     "home": "Home",
-    "aligners": "Clear aligners",
     "smart": "Smart clinic",
-    "contact": "Contact"
+    "contact": "Contact",
+    "tedaviler": "Treatments"
   },
   "home": {
     "title": "Azı Smart Dental Clinic | See your treatment first",
@@ -50,7 +50,6 @@
     "tedB": "Treatments",
     "tedM": "Every treatment starts the same way: we scan, explain the plan on a tablet, and leave the decision to you.",
     "tedLink": "Explore the treatment",
-    "tedRandevu": "Request a visit",
     "ziyB": "What happens at your first visit?",
     "ziyaret": [
       { "b": "We listen", "m": "We talk about your complaint and anything that worries you." },
@@ -75,7 +74,14 @@
       { "b": "We tell you first", "m": "Before each step we explain what we will do and what you will feel." },
       { "b": "You can ask for a break", "m": "We pause even in the middle of treatment. You don’t have to say why." },
       { "b": "Day one can be just a talk", "m": "If you don’t feel ready, we do no treatment at the first visit." }
-    ]
+    ],
+    "tedDetay": "See the stages",
+    "k1b": "Sample plan",
+    "k1m": "Root canal, three visits",
+    "k2b": "20–22 hours a day",
+    "k2m": "Out for meals, then back in",
+    "k3b": "Weekdays 09:00–19:00",
+    "k3m": "Saturday 10:00–15:00"
   },
   "tedavi": {
     "plak": { "ad": "Clear aligners", "m": "Straightens crowded or spaced teeth with removable clear trays.", "harita": "An aligner wraps every tooth. With each new tray, selected teeth move very slightly.", "sure": "Usually 6–18 months", "his": "A few days of pressure with each new tray", "sonra": "You wear a retainer to keep the teeth in place" },
@@ -222,5 +228,76 @@
     "m": "The page has moved or never existed. You can carry on from the home page.",
     "link": "Back to the home page",
     "harita": "Tooth map with one tooth missing"
+  },
+  "sayfa": {
+    "asamaB": "Inside the tooth, step by step",
+    "asamaM": "Pick a stage to see what changes in the drawing.",
+    "asamaSec": "Pick a stage",
+    "asamaNot": "Illustrative drawing. Blue shows the work done at that stage.",
+    "neB": "When is it needed?",
+    "bakimB": "Afterwards",
+    "sssB": "Common questions",
+    "digerB": "Other treatments",
+    "adimL": "See the stages",
+    "implant": {
+      "title": "Dental implant | Azı Smart Dental Clinic",
+      "desc": "How is an implant placed, how long does it take and what will you feel? See the stages on a tooth cross-section.",
+      "h1": "Dental implant",
+      "giris": "A small screw is placed in the jawbone where a tooth is missing. Once the bone holds it, a new tooth goes on top.",
+      "asama": [
+        { "b": "Check-up", "m": "A tooth is missing. The scan measures where the bone is and how thick it is." },
+        { "b": "Screw is placed", "m": "The area is numbed and the screw is placed in the bone." },
+        { "b": "Bone heals", "m": "The bone tightens around the screw. This usually takes a few months." },
+        { "b": "Tooth is fitted", "m": "The tooth made from your scan is fixed onto the screw." }
+      ],
+      "ne": ["You have one or more missing teeth", "You don’t want healthy teeth next to the gap trimmed", "You don’t want a removable denture"],
+      "bakim": ["Brush it twice a day like your own teeth", "Clean between your teeth every day", "Keep your check-ups; smoking makes healing harder"],
+      "sss": [
+        { "b": "Does it hurt?", "m": "The area is numb during the procedure. You may feel tender and slightly swollen for a few days." },
+        { "b": "Is it suitable for everyone?", "m": "No. Bone, general health and medication all matter. Your dentist decides after the check-up." },
+        { "b": "Will I be without a tooth meanwhile?", "m": "In most cases there is a temporary solution. We write the one that suits you in your plan." }
+      ],
+      "cta": "Let’s plan for your missing tooth"
+    },
+    "kanal": {
+      "title": "Root canal treatment | Azı Smart Dental Clinic",
+      "desc": "How is a root canal done, how many visits does it take and does it hurt? See the stages on a tooth cross-section.",
+      "h1": "Root canal treatment",
+      "giris": "The inflamed tissue inside the tooth is cleaned out and the space is filled. The aim is to keep your tooth instead of removing it.",
+      "asama": [
+        { "b": "Inflammation", "m": "Decay has reached the nerve. The pink area shows inflamed tissue." },
+        { "b": "Cleaning", "m": "The tooth is numbed, the tissue is removed and the canals are rinsed." },
+        { "b": "Filling", "m": "The clean canals are filled and sealed." },
+        { "b": "Crown", "m": "The weakened tooth is usually protected with a crown." }
+      ],
+      "ne": ["Pain from hot or cold lasts a long time", "A tooth throbs on its own or when you bite", "Swelling appears on the gum"],
+      "bakim": ["Don’t chew on that side until the numbness wears off", "Avoid biting hard things until the crown is fitted", "Call your dentist if pain grows or swelling appears"],
+      "sss": [
+        { "b": "Does it hurt?", "m": "The tooth is numbed, so it is mostly painless. You may feel tender for a few days afterwards." },
+        { "b": "Wouldn’t it be easier to pull it out?", "m": "It looks that way at first. But the gap usually needs a treatment of its own. Your plan shows both options side by side." },
+        { "b": "Will the tooth break later?", "m": "Back teeth break more easily after a root canal. That is why a crown is recommended." }
+      ],
+      "cta": "Let’s try to keep your tooth"
+    },
+    "dolgu": {
+      "title": "Tooth-coloured filling | Azı Smart Dental Clinic",
+      "desc": "How is a tooth-coloured filling done and how long does it take? See the stages on a tooth cross-section.",
+      "h1": "Tooth-coloured filling",
+      "giris": "Decay is removed and the gap is filled with a material in the colour of your tooth. It is usually done in one visit.",
+      "asama": [
+        { "b": "Decay", "m": "There is decay at the corner of the tooth. The dark area shows it." },
+        { "b": "Cleaning", "m": "The decayed part is removed and healthy tooth is kept." },
+        { "b": "Filling", "m": "The filling is added in thin layers and hardened with light." },
+        { "b": "Shade and polish", "m": "The shade picked with the guide blends in and the surface is polished." }
+      ],
+      "ne": ["A tooth has decay or a small chip", "An old filling has fallen out or leaks", "There is a visible gap in a front tooth"],
+      "bakim": ["You can eat once the numbness wears off", "Tea, coffee and smoking can change its colour over time", "Call the clinic if it feels too high when you bite"],
+      "sss": [
+        { "b": "Will it show?", "m": "The shade is matched to your tooth with a guide. It usually goes unnoticed unless you look closely." },
+        { "b": "How long does it last?", "m": "It depends on its place, its size and your care. We look at it during check-ups." },
+        { "b": "Do I have to be numbed?", "m": "Not always. Small decay may not need it, but we will numb you if you prefer." }
+      ],
+      "cta": "Let’s fix it while it’s small"
+    }
   }
 }
