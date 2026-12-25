@@ -39,7 +39,8 @@ const t = metin[dil];
   ul { list-style: none; margin: 0; padding: 0; }
   nav a { color: inherit; text-decoration: none; }
   @media (max-width: 63.99rem) {
-    .menu { position: fixed; inset: 4.5rem 0 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--b4); padding: var(--b3) var(--kenar) var(--b4); background: var(--murekkep); color: var(--beyaz); overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-.75rem); transition: opacity .25s, transform .35s var(--yumusak), visibility .25s; }
+    .menu { position: fixed; inset: 4.5rem 0 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--b4); padding: var(--b3) var(--kenar) var(--b4); background: var(--murekkep); color: var(--beyaz); overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-.75rem); }
+    .menu.hareketli { transition: opacity .25s, transform .35s var(--yumusak), visibility .25s; }
     .menu.acik { visibility: visible; opacity: 1; transform: none; }
     nav a { display: flex; align-items: center; min-height: 4rem; font: var(--h2); border-bottom: 1px solid #3a4867; }
     nav a[aria-current] { color: var(--skala-2); }
@@ -73,9 +74,15 @@ const t = metin[dil];
     arka.forEach((e) => (e.inert = acik)); // odak menünün içinde kalır
     if (odak) dugme.focus();
   }
-  dugme.addEventListener('click', () => ayarla(dugme.getAttribute('aria-expanded') !== 'true'));
+  dugme.addEventListener('click', () => {
+    menu.classList.add('hareketli');
+    ayarla(dugme.getAttribute('aria-expanded') !== 'true');
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && dugme.getAttribute('aria-expanded') === 'true') ayarla(false, true);
   });
-  genis.addEventListener('change', () => ayarla(false));
+  genis.addEventListener('change', () => {
+    menu.classList.remove('hareketli'); // genişlik değişince menü yanıp sönmesin
+    ayarla(false);
+  });
 </script>

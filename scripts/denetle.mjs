@@ -96,7 +96,21 @@ async function davranis() {
   await s.locator('#basari').waitFor({ state: 'visible', timeout: 4000 }).catch(() => hatalar.push('başarı mesajı çıkmadı'));
   await ctx.close();
 }
-await Promise.all([davranis(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
+// Pencere masaüstünden mobile daralınca kapalı menü görünmemeli; düğmeyle açılırken geçiş sürmeli.
+async function daralma() {
+  const ctx = await tarayici.newContext({ viewport: { width: 1440, height: 844 } });
+  const s = await ctx.newPage();
+  await s.goto(kok + '/');
+  const saydamlik = () => s.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(+getComputedStyle(document.getElementById('menu')).opacity)))));
+  const boyut = (w) => s.setViewportSize({ width: w, height: 844 });
+  await boyut(390); bekle(await saydamlik() === 0, 'daralınca menü yanıp sönüyor');
+  await s.locator('.ham').click(); bekle(await saydamlik() < 1, 'menü açılırken geçiş yok');
+  await s.waitForTimeout(450); bekle(await saydamlik() === 1, 'menü açılmadı');
+  await boyut(1440); await s.waitForTimeout(100);
+  await boyut(390); bekle(await saydamlik() === 0, 'menü kullanıldıktan sonra daralınca yanıp sönüyor');
+  await ctx.close();
+}
+await Promise.all([davranis(), daralma(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
 await Promise.all(sayfalar.slice(5).map(sayfaDenetle));
 await tarayici.close(); yerel?.kapat();
 console.log(`${denetim} denetim, ${hatalar.length} hata`);
