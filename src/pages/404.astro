@@ -1,0 +1,40 @@
+---
+// Tek 404 dosyası iki dili de taşır: /en ile başlayan adreste İngilizcesi gösterilir.
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import ToothChart from '../components/ToothChart.astro';
+import { metin, yollar } from '../i18n';
+const diller = ['tr', 'en'] as const;
+---
+<Base dil="tr" title={metin.tr.yok.title} desc={metin.tr.yok.desc}>
+  {diller.map((d) => {
+    const t = metin[d].yok;
+    return (
+      <section class="kap yok-sayfa" lang={d} data-dil={d} data-title={t.title} hidden={d === 'en'}>
+        <div class="harita-kap"><ToothChart etiket={t.harita} eksik={8} /></div>
+        <div><h1>{t.h1}</h1><p>{t.m}</p><Button href={yollar.home[d]}>{t.link}</Button></div>
+      </section>
+    );
+  })}
+</Base>
+<style>
+  .yok-sayfa { display: grid; gap: var(--b4) var(--aralik); padding-block: var(--b6) var(--b12); }
+  .yok-sayfa[hidden] { display: none; }
+  .harita-kap { width: 100%; max-width: 30rem; }
+  h1 { margin: 0 0 var(--b2); } p { margin: 0 0 var(--b3); max-width: 44ch; }
+  @media (min-width: 64rem) { .yok-sayfa { grid-template-columns: repeat(12, 1fr); align-items: center; padding-block: var(--b12); } .yok-sayfa > div { grid-column: 1 / 6; } .yok-sayfa > .harita-kap { grid-column: 7 / 13; order: 2; justify-self: end; } }
+</style>
+<script is:inline define:vars={{ genel: metin.en.genel, nav: metin.en.nav, yol: yollar }}>
+  if (/^\/en(\/|$)/.test(location.pathname)) {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('.yok-sayfa').forEach((s) => { s.hidden = s.dataset.dil !== 'en'; if (!s.hidden) document.title = s.dataset.title; });
+    // Ortak başlık ve altlık Türkçe üretilir, burada İngilizceye çevrilir.
+    for (const [k, y] of Object.entries(yol)) document.querySelectorAll(`nav a[href="${y.tr}"]`).forEach((a) => { a.href = y.en; a.textContent = nav[k]; });
+    const yaz = (s, m) => { const e = document.querySelector(s); if (e) e.textContent = m; };
+    yaz('.atla', genel.icerigeGec); yaz('.ham-yazi', genel.menu); yaz('.yan .btn', genel.randevu);
+    yaz('.alt .sol p', genel.footerSlogan); yaz('.alt .not', genel.not); yaz('.alt .telif', `${genel.telif}. ${genel.fotolar}`);
+    const ham = document.querySelector('.ham'); ham.dataset.ac = genel.menu; ham.dataset.kapat = genel.menuKapat;
+    document.querySelector('.marka').href = yol.home.en; document.querySelector('.yan .btn').href = yol.contact.en;
+    const d = document.querySelector('[data-dil].dil'); d.href = yol.home.tr; d.textContent = genel.dilDegistir; d.lang = d.hreflang = 'tr';
+  }
+</script>
