@@ -1,0 +1,67 @@
+/* Stil rehberi: renk, yazı, boşluk ve köşe değerlerinin TEK yeri.
+   Photoshop'taki stil_rehberi.psd ile aynı değerler kullanılır. */
+:root {
+  /* Renkler */
+  --murekkep: #14213d;
+  --kobalt: #2447d8;
+  --kobalt-koyu: #1a35a8;
+  --mine: #f4f6f8;
+  --beyaz: #ffffff;
+  --skala-1: #f3ebdd;
+  --skala-2: #e9dcc3;
+  --skala-3: #dcc9a5;
+  --dis-eti: #f2b8ae;
+  --gri: #4d5870;
+  --cizgi: #c9d0dc;
+  --pasif-zemin: #dde2ea;
+  --pasif-yazi: #5f6980;
+  --hata: #b3261e;
+  --basari: #1c6b45;
+
+  /* Yazı tipleri */
+  --font-baslik: 'Bricolage Grotesque Variable', 'Trebuchet MS', sans-serif;
+  --font-govde: 'Figtree Variable', 'Segoe UI', sans-serif;
+
+  /* Punto / satır aralığı: mobil */
+  --h1: 600 2.5rem/2.75rem var(--font-baslik);
+  --h2: 600 1.875rem/2.25rem var(--font-baslik);
+  --h3: 600 1.375rem/1.75rem var(--font-baslik);
+  --govde: 400 1.0625rem/1.625rem var(--font-govde);
+  --kucuk: 400 0.9375rem/1.375rem var(--font-govde);
+  --buton: 600 1.0625rem/1.5rem var(--font-govde);
+
+  /* Boşluk (8 px katları) */
+  --b1: 0.5rem;
+  --b2: 1rem;
+  --b3: 1.5rem;
+  --b4: 2rem;
+  --b6: 3rem;
+  --b8: 4rem;
+  --b12: 6rem;
+  --bolum: var(--b8);
+
+  /* Grid */
+  --kenar: 1.25rem;
+  --aralik: 1rem;
+  --icerik: 75rem;
+
+  /* Köşe yarıçapı */
+  --kose-kucuk: 0.5rem;
+  --kose: 0.875rem;
+  --kose-dis: 0.375rem 0.375rem 1.375rem 1.375rem;
+  --kose-hap: 999px;
+
+  --yumusak: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 48rem) {
+  :root { --kenar: 2rem; --aralik: 1.5rem; --bolum: 5rem; }
+}
+@media (min-width: 64rem) {
+  :root {
+    --h1: 600 4rem/4.25rem var(--font-baslik);
+    --h2: 600 2.5rem/2.875rem var(--font-baslik);
+    --h3: 600 1.5rem/1.875rem var(--font-baslik);
+    --govde: 400 1.125rem/1.75rem var(--font-govde);
+    --bolum: 7rem;
+  }
+}

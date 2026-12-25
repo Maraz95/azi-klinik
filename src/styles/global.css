@@ -1,0 +1,26 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--mine); color: var(--murekkep); -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; accent-color: var(--kobalt); }
+/* Yazı body'ye verilir: html'e verilirse 1rem 16 px olmaktan çıkar ve PSD ölçüleri kayar. */
+body { margin: 0; font: var(--govde); }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
+h1 { font: var(--h1); } h2 { font: var(--h2); } h3 { font: var(--h3); letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+::selection { background: var(--skala-3); color: var(--murekkep); }
+:focus-visible { outline: 3px solid var(--kobalt); outline-offset: 3px; border-radius: 4px; }
+.cta :focus-visible, .alt :focus-visible, .menu.acik :focus-visible { outline-color: var(--skala-2); }
+main:focus { outline: none; }
+.kap { width: 100%; max-width: calc(var(--icerik) + 2 * var(--kenar)); margin-inline: auto; padding-inline: var(--kenar); }
+.bolum { padding-block: var(--bolum); }
+.giris { max-width: 60ch; margin: 0; }
+.foto { width: 100%; object-fit: cover; border-radius: var(--kose); }
+.link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--kobalt); font: var(--buton); text-underline-offset: .3em; }
+.link:hover { color: var(--kobalt-koyu); text-decoration-thickness: 2px; }
+.atla { position: absolute; left: var(--kenar); top: -5rem; z-index: 20; padding: .75rem 1rem; background: var(--murekkep); color: var(--beyaz); }
+.atla:focus { top: .75rem; }
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
