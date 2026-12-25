@@ -8,7 +8,7 @@ import { sun } from './sunucu.mjs';
 
 const yerel = process.argv[2] ? null : await sun();
 const kok = process.argv[2] ?? yerel.adres;
-const ciftler = [['/', '/en'], ['/tedaviler/seffaf-plak', '/en/treatments/clear-aligners'], ['/akilli-klinik', '/en/smart-clinic'], ['/iletisim', '/en/contact']];
+const ciftler = [['/', '/en'], ['/tedaviler/seffaf-plak', '/en/treatments/clear-aligners'], ['/tedaviler/implant', '/en/treatments/dental-implant'], ['/tedaviler/kanal-tedavisi', '/en/treatments/root-canal'], ['/tedaviler/estetik-dolgu', '/en/treatments/tooth-coloured-filling'], ['/akilli-klinik', '/en/smart-clinic'], ['/iletisim', '/en/contact']];
 const sayfalar = [...ciftler.flat(), '/olmayan-sayfa', '/en/missing'];
 const genislikler = [320, 390, 768, 1024, 1440];
 const hatalar = [];
@@ -40,6 +40,7 @@ async function sayfaDenetle(yol) {
     bekle(o.tasma <= 0, `${yol} @${w}: yatay taşma ${o.tasma}px`);
     bekle(!o.kucuk.length, `${yol} @${w}: 44px altı ${o.kucuk.join(' | ')}`);
     bekle(o.h.filter((x) => x === 1).length === 1 && o.h.every((x, i) => !i || x <= o.h[i - 1] + 1), `${yol} @${w}: başlık sırası ${o.h}`);
+    if (w === 390 && yol === '/en/missing') { const k = await s.evaluate(() => document.querySelector('header').textContent + document.querySelector('footer').textContent + document.querySelector('main section:not([hidden])').textContent); bekle(!/[ğış]|Tedavi|Sayfa/.test(k.replaceAll('Azı', '')), '/en/missing: Türkçe metin kalmış'); }
     bekle(!o.alt, `${yol}: alt metni eksik`);
     bekle(o.dil === (yol.startsWith('/en') ? 'en' : 'tr'), `${yol}: lang=${o.dil}`);
     if ([390, 768, 1440].includes(w)) {
@@ -48,7 +49,7 @@ async function sayfaDenetle(yol) {
       const dosya = `test-sonuclari/${ad(yol)}-${w}.png`;
       await s.screenshot({ path: dosya, fullPage: true });
       if (w === 1440) { // Hesaplanan renk doğru olsa bile ekrana çizilen menü yazısı soluk kalabiliyor; piksele bakılır.
-        const r = await s.locator('nav a').nth(1).boundingBox();
+        const r = await s.locator('nav > ul > li > a').nth(1).boundingBox();
         const st = await sharp(dosya).extract({ left: Math.round(r.x), top: 20, width: Math.round(r.width), height: 30 }).stats();
         bekle(st.channels[0].min < 90, `${yol}: menü yazısı ekranda görünmüyor`);
       }
@@ -77,6 +78,10 @@ async function davranis() {
   for (let i = 0; i < 6; i++) { await s.keyboard.press('Tab'); bekle(await s.evaluate(() => !document.activeElement.closest('main, footer')), 'odak menüden kaçtı'); }
   await s.keyboard.press('Escape');
   bekle(await ham.getAttribute('aria-expanded') === 'false' && await ham.evaluate((e) => e === document.activeElement), 'menü Esc ile kapanmadı');
+  // Telefonda tedavi listesi menünün içinde açılır
+  await ham.click(); await s.locator('.menu summary').click();
+  bekle(await s.locator('.liste a:visible').count() === 4, 'menüde dört tedavi görünmüyor');
+  await s.waitForTimeout(450); await s.screenshot({ path: 'test-sonuclari/menu-tedaviler-390.png' }); await s.keyboard.press('Escape');
   // Slider ve diş haritası
   await s.locator('.skala button').nth(1).click();
   bekle(await s.locator('#slayt-2').evaluate((e) => e.classList.contains('secili') && !e.inert), 'slider değişmedi');
@@ -96,6 +101,16 @@ async function davranis() {
   await s.locator('[data-asama] button').click(); await s.waitForTimeout(700);
   bekle(await k() > 0.5, 'plak çizimi baştan oynamıyor');
   await s.waitForTimeout(3000); bekle(await k() === 0, 'plak çizimi sona gelmedi');
+  // Tedavi sayfaları: her aşama seçilince çizimde yalnızca o aşamanın katmanları görünür
+  for (const [tr] of ciftler.slice(2, 5)) {
+    await s.goto(kok + tr);
+    for (const n of ['1', '2', '3', '4']) {
+      await s.locator(`[name=asama][value="${n}"]`).check(); await s.waitForTimeout(420);
+      const yanlis = await s.locator('.asamalar [data-a]').evaluateAll((e, n) => e.filter((x) => (getComputedStyle(x).opacity === '1') !== x.dataset.a.split(' ').includes(n)).length, n);
+      bekle(!yanlis, `${tr}: ${n}. aşama çizime yansımadı`);
+      await s.locator('.asamalar .cizim').screenshot({ path: `test-sonuclari/asama-${tr.split('/').pop()}-${n}.png` });
+    }
+  }
   // Form: önce boş, sonra doğru
   await s.goto(kok + '/iletisim?konu=implant');
   bekle(await s.locator('#konu').inputValue() === 'implant', 'konu adresten seçilmedi');
@@ -108,6 +123,20 @@ async function davranis() {
   await s.locator('#eposta').fill('deneme@example.com'); await s.locator('form [type=submit]').click();
   bekle(await s.locator('form [type=submit]').isDisabled(), 'gönderirken buton pasifleşmedi');
   await s.locator('#basari').waitFor({ state: 'visible', timeout: 4000 }).catch(() => hatalar.push('başarı mesajı çıkmadı'));
+  await ctx.close();
+}
+// Masaüstü: Tedaviler listesi açılır, Esc ve dışarı tıklama kapatır, ekrandan taşmaz.
+async function acilirListe() {
+  const ctx = await tarayici.newContext({ viewport: { width: 1440, height: 900 } });
+  const s = await ctx.newPage(); await s.goto(kok + '/');
+  const acik = () => s.locator('nav details').evaluate((e) => e.open), ozet = s.locator('nav summary');
+  await ozet.focus(); await s.keyboard.press('Enter'); bekle(await acik(), 'tedaviler listesi Enter ile açılmadı');
+  await s.screenshot({ path: 'test-sonuclari/menu-tedaviler-1440.png' });
+  const a = await new AxeBuilder({ page: s }).include('header').analyze(); bekle(!a.violations.length, `açık liste: axe ${a.violations.map((v) => v.id)}`);
+  await s.keyboard.press('Escape'); bekle(!(await acik()) && await ozet.evaluate((e) => e === document.activeElement), 'liste Esc ile kapanmadı');
+  await ozet.click(); await s.mouse.click(700, 700); bekle(!(await acik()), 'liste dışarı tıklanınca kapanmadı');
+  await ozet.click(); await s.locator('.liste a').nth(1).click(); await s.waitForURL(/implant/);
+  bekle(await s.locator('.liste a[aria-current=page]').count() === 1, 'açık sayfa listede işaretli değil');
   await ctx.close();
 }
 // Pencere masaüstünden mobile daralınca kapalı menü görünmemeli; düğmeyle açılırken geçiş sürmeli.
@@ -124,8 +153,8 @@ async function daralma() {
   await boyut(390); bekle(await saydamlik() === 0, 'menü kullanıldıktan sonra daralınca yanıp sönüyor');
   await ctx.close();
 }
-await Promise.all([davranis(), daralma(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
-await Promise.all(sayfalar.slice(5).map(sayfaDenetle));
+await Promise.all([davranis(), daralma(), acilirListe(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
+for (let i = 5; i < sayfalar.length; i += 6) await Promise.all(sayfalar.slice(i, i + 6).map(sayfaDenetle));
 await tarayici.close(); yerel?.kapat();
 console.log(`${denetim} denetim, ${hatalar.length} hata`);
 [...new Set(hatalar)].forEach((h) => console.log('✗', h));

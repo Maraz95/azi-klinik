@@ -7,11 +7,17 @@ Site, diş tedavisinin hastaya tablet üzerinden, başlamadan önce gösterilmes
 ## Sayfalar (Türkçe)
 - [Ana sayfa](https://azi-klinik.vercel.app/): hızlı randevu, diş haritası, tedavilerin süresi ve hissi, çene kesiti, ilk ziyaret
 - [Şeffaf plak tedavisi](https://azi-klinik.vercel.app/tedaviler/seffaf-plak): plak plak ilerleme çizimi, kimlere uygun, adımlar, tel ile karşılaştırma, sık sorulanlar
+- [İmplant](https://azi-klinik.vercel.app/tedaviler/implant): dört aşamalı diş kesiti, ne zaman gerekir, sonrası, sık sorulanlar
+- [Kanal tedavisi](https://azi-klinik.vercel.app/tedaviler/kanal-tedavisi): aynı düzen
+- [Estetik dolgu](https://azi-klinik.vercel.app/tedaviler/estetik-dolgu): aynı düzen
 - [Akıllı klinik](https://azi-klinik.vercel.app/akilli-klinik): örnek tedavi planı, araçlar, hasta verisi
 - [İletişim](https://azi-klinik.vercel.app/iletisim): örnek randevu formu, form hiçbir yere gönderilmez
 
 ## Pages (English)
 - [Home](https://azi-klinik.vercel.app/en)
 - [Clear aligner treatment](https://azi-klinik.vercel.app/en/treatments/clear-aligners)
+- [Dental implant](https://azi-klinik.vercel.app/en/treatments/dental-implant)
+- [Root canal treatment](https://azi-klinik.vercel.app/en/treatments/root-canal)
+- [Tooth-coloured filling](https://azi-klinik.vercel.app/en/treatments/tooth-coloured-filling)
 - [Smart clinic](https://azi-klinik.vercel.app/en/smart-clinic)
 - [Contact](https://azi-klinik.vercel.app/en/contact)

@@ -29,6 +29,7 @@ npm test         # derlenen siteyi denetler (Google Chrome kurulu olmalı)
 | `src/styles/tokens.css` | Stil rehberi: renk, yazı, boşluk ve köşe değerlerinin tek yeri |
 | `src/components/` | Header, Footer, Button, Slider, FormField ve diğer ortak parçalar |
 | `src/lib/disler.ts` | 16 dişin yerini hesaplar; diş haritası ve plak çizimi buradan okur |
+| `src/lib/kesit.ts` | Diş kesiti çizimleri; ana sayfa ve tedavi aşamaları buradan okur |
 | `src/i18n/` | Türkçe ve İngilizce metinler, sayfa adresleri |
 | `src/views/` | Sayfaların kendisi; iki dil aynı dosyayı kullanır |
 | `src/pages/` | Adresler |
