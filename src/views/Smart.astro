@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import OrnekPlan from '../components/OrnekPlan.astro';
 import Cta from '../components/Cta.astro';
 import { metin } from '../i18n';
 import tablet from '../assets/tablet-goruntu.jpg';
@@ -15,6 +16,7 @@ const t = metin[dil].smart;
   </section>
   <section class="bolum kap plan">
     <h2>{t.planB}</h2>
+    <OrnekPlan dil={dil} />
     <dl>{t.plan.map((p) => <div><dt>{p.b}</dt><dd>{p.m}</dd></div>)}</dl>
   </section>
   <section class="beyaz bolum">
@@ -32,7 +34,7 @@ const t = metin[dil].smart;
   .tepe p { margin: 0 0 var(--b4); max-width: 56ch; }
   .tepe .foto { aspect-ratio: 4 / 3; }
   .plan { display: grid; gap: var(--b3) var(--aralik); }
-  dl { display: grid; gap: var(--b4) var(--aralik); margin: 0; }
+  dl { display: grid; gap: 0 var(--aralik); margin: 0; } dl div { padding-block: var(--b3); border-top: 1.5px solid var(--cizgi); }
   dt { font: var(--h3); } dd { margin: var(--b1) 0 0; max-width: 44ch; }
   .beyaz { background: var(--beyaz); }
   .arac { display: grid; gap: var(--b4) var(--aralik); }
@@ -45,7 +47,7 @@ const t = metin[dil].smart;
     .tepe { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--aralik); padding-top: var(--b8); align-items: end; }
     .tepe h1 { grid-column: 1 / 8; margin-bottom: var(--b6); } .tepe p { grid-column: 8 / 13; margin-bottom: var(--b6); } .tepe .foto { grid-column: 1 / -1; aspect-ratio: 1200 / 520; }
     .plan, .arac, .veri .kap { grid-template-columns: repeat(12, 1fr); }
-    .plan h2 { grid-column: 1 / 5; } .plan dl { grid-column: 5 / 13; }
+    .plan { row-gap: var(--b6); align-items: center; } .plan h2 { grid-column: 1 / -1; margin: 0; } .plan > :global(.tablet) { grid-column: 1 / 8; } .plan dl { grid-column: 8 / 13; grid-template-columns: 1fr; padding-left: var(--b4); }
     .arac { align-items: center; } .arac > div { grid-column: 1 / 6; } .arac .foto { grid-column: 7 / 13; aspect-ratio: 1; }
     .veri .kap { display: grid; gap: var(--aralik); } .veri h2 { grid-column: 1 / 5; } .veri p { grid-column: 5 / 12; }
   }

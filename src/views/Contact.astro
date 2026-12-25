@@ -18,6 +18,10 @@ const secenekler = [['', t.tedaviSec], ...tedaviler.map((k) => [k, m.tedavi[k].a
           <FormField ad="tel" tur="tel" etiket={t.tel} hata={t.hTel} zorunlu={false} autocomplete="tel" pattern="0[0-9]{10}" />
         </div>
         <FormField ad="konu" tur="select" etiket={t.tedavi} hata={t.hTedavi} secenekler={secenekler} />
+        <div class="iki">
+          <FormField ad="gun" tur="select" etiket={t.gun} secenekler={[['', t.farketmez], ...Object.entries(t.gunler)]} zorunlu={false} />
+          <FormField ad="zaman" tur="select" etiket={t.zaman} secenekler={[['', t.farketmez], ...Object.entries(t.zamanlar)]} zorunlu={false} />
+        </div>
         <FormField ad="mesaj" tur="textarea" etiket={t.mesaj} hata={t.hMesaj} ipucu={t.mesajIpucu} minlength="10" />
         <FormField ad="onay" tur="checkbox" etiket={t.onay} hata={t.hOnay} />
         <Button type="submit">{t.gonder}</Button>
@@ -58,9 +62,12 @@ const secenekler = [['', t.tedaviSec], ...tedaviler.map((k) => [k, m.tedavi[k].a
   const dugmeYazi = dugme.textContent!;
   form.noValidate = true; // Tarayıcı balonu yerine sayfanın dilindeki mesajlar gösterilir.
 
-  const konu = new URLSearchParams(location.search).get('konu');
-  const sec = document.getElementById('konu') as HTMLSelectElement;
-  if (konu && [...sec.options].some((o) => o.value === konu)) sec.value = konu;
+  // Ana sayfadaki seçimler adresle gelir: ?konu=implant&gun=cum&zaman=sabah
+  const adres = new URLSearchParams(location.search);
+  for (const ad of ['konu', 'gun', 'zaman']) {
+    const sec = document.getElementById(ad) as HTMLSelectElement, deger = adres.get(ad);
+    if (deger && [...sec.options].some((o) => o.value === deger)) sec.value = deger;
+  }
 
   function denetle(a: Alan) {
     const kisa = 'minLength' in a && a.minLength > 0 && a.value.trim().length < a.minLength;

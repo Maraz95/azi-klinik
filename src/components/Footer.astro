@@ -1,32 +1,45 @@
 ---
-import { metin, yollar, sayfalar } from '../i18n';
+import { metin, yollar, sayfalar, tedaviler } from '../i18n';
 import Logo from './Logo.astro';
 const { dil } = Astro.props;
-const t = metin[dil];
+const t = metin[dil], c = t.contact;
+const tedaviYolu = (k: string) => (k === 'plak' ? yollar.aligners[dil] : `${yollar.contact[dil]}?konu=${k}`);
 ---
 <footer class="alt">
   <div class="kap izgara">
     <div class="sol"><Logo ad={t.genel.marka} /><p>{t.genel.footerSlogan}</p></div>
-    <nav aria-label={t.genel.sayfalar}>
+    <nav aria-labelledby="alt-sayfa">
+      <h2 id="alt-sayfa">{t.genel.sayfalar}</h2>
       <ul>{sayfalar.map((s) => <li><a href={yollar[s][dil]}>{t.nav[s]}</a></li>)}</ul>
     </nav>
-    <p class="not">{t.genel.not}</p>
-    <p class="telif">{t.genel.telif}. {t.genel.fotolar}</p>
+    <nav aria-labelledby="alt-tedavi">
+      <h2 id="alt-tedavi">{t.genel.tedaviler}</h2>
+      <ul>{tedaviler.map((k) => <li><a href={tedaviYolu(k)}>{t.tedavi[k].ad}</a></li>)}</ul>
+    </nav>
+    <div class="bilgi">
+      <h2>{c.saatB}</h2>
+      <ul>{c.saat.map((s) => <li>{s}</li>)}</ul>
+      <h2>{c.adresB}</h2>
+      <address>{c.adres}</address>
+    </div>
+    <p class="telif"><span>{t.genel.not}</span><span>{t.genel.telif}. {t.genel.fotolar}</span></p>
   </div>
 </footer>
 <style>
   .alt { background: var(--murekkep); color: var(--beyaz); padding-block: var(--b8) var(--b4); }
-  .izgara { display: grid; gap: var(--b4) var(--aralik); }
+  .izgara { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b4) var(--aralik); }
+  .sol, .bilgi, .telif { grid-column: 1 / -1; }
   .sol p { font: var(--h3); margin: var(--b2) 0 0; }
+  h2 { margin: 0; font: 700 1rem/1.5 var(--font-govde); letter-spacing: 0; color: var(--skala-2); }
   ul { list-style: none; margin: 0; padding: 0; }
-  li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+  li a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; color: inherit; text-decoration: none; }
   li a:hover { text-decoration: underline; text-underline-offset: .3em; }
-  .not, .telif { font: var(--kucuk); color: #c5cee2; margin: 0; }
-  @media (min-width: 48rem) {
-    .izgara { grid-template-columns: repeat(12, 1fr); }
-    .sol { grid-column: 1 / 6; }
-    nav { grid-column: 7 / 9; min-width: 9rem; }
-    .not { grid-column: 9 / 13; }
-    .telif { grid-column: 1 / -1; border-top: 1px solid #3a4867; padding-top: var(--b3); }
+  .bilgi ul { margin: var(--b1) 0 var(--b3); } address { margin-top: var(--b1); font-style: normal; }
+  .telif { display: grid; gap: var(--b1); margin: 0; padding-top: var(--b3); border-top: 1px solid var(--koyu-cizgi); font: var(--kucuk); color: var(--koyu-yazi); }
+  @media (min-width: 64rem) {
+    .alt { padding-top: var(--b12); }
+    .izgara { grid-template-columns: repeat(12, 1fr); gap: var(--b8) var(--aralik); }
+    .sol { grid-column: 1 / 5; } nav { grid-column: span 2; } .bilgi { grid-column: 9 / 13; padding-left: var(--b3); }
+    .telif { display: flex; justify-content: space-between; }
   }
 </style>

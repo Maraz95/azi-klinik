@@ -1,0 +1,39 @@
+---
+// Hastanın tablette gördüğü planın örneği. Gerçek hasta verisi içermez.
+import ToothChart from './ToothChart.astro';
+import { metin } from '../i18n';
+const { dil } = Astro.props;
+const t = metin[dil].smart, o = t.ornek;
+---
+<div class="tablet">
+  <div class="cam">
+    <div class="ust"><h3>{o.b}</h3><span>{o.etiket}</span></div>
+    <div class="sorun">
+      <ToothChart etiket={o.harita} sec="kanal" />
+      <p><strong>{o.dis}</strong>{o.sorun}</p>
+    </div>
+    <h4>{o.secB}</h4>
+    <ul class="sec">{t.secenek.map((s, i) => <li class:list={{ oneri: !i }}><strong>{s.b}</strong>{s.m}{!i && <em>{o.oneri}</em>}</li>)}</ul>
+    <h4>{o.randevuB}</h4>
+    <ol>{t.randevu.map((r) => <li><strong>{r.b}</strong><span>{r.m}</span></li>)}</ol>
+    <p class="ucret"><strong>{o.ucretB}</strong><span>{o.ucret}</span></p>
+  </div>
+</div>
+<style>
+  .tablet { padding: .875rem; background: var(--murekkep); border-radius: 1.75rem; }
+  .cam { background: var(--beyaz); border-radius: 1rem; padding: var(--b3); }
+  h3, h4, p, ul, ol { margin: 0; padding: 0; list-style: none; }
+  .ust { display: flex; align-items: center; justify-content: space-between; gap: var(--b2); }
+  .ust span { padding: .125rem .75rem; border-radius: var(--kose-hap); background: var(--skala-2); font: var(--kucuk); font-weight: 600; }
+  .sorun { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--b2); align-items: center; padding-block: var(--b2); }
+  strong { display: block; }
+  h4 { padding-top: var(--b2); border-top: 1.5px solid var(--cizgi); font: 700 1rem/1.5 var(--font-govde); }
+  .sec { display: grid; gap: var(--b1); margin: var(--b1) 0 var(--b2); }
+  .sec li { padding: .75rem 1rem; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kucuk); font: var(--kucuk); }
+  .sec strong { font-size: 1.0625rem; }
+  .sec .oneri { border-color: var(--kobalt); }
+  em { display: block; margin-top: .25rem; color: var(--kobalt); font-style: normal; font-weight: 600; }
+  ol { margin-top: .25rem; } ol li, .ucret { display: grid; padding-block: .5rem; }
+  ol li + li, .ucret { border-top: 1px solid var(--cizgi); } ol strong { font-weight: 600; } ol span, .ucret span { color: var(--gri); }
+  @media (min-width: 48rem) { .cam { padding: var(--b4); } .sorun { grid-template-columns: 11rem 1fr; gap: var(--b3); } .sec { grid-template-columns: 1fr 1fr; } ol li, .ucret { display: flex; justify-content: space-between; gap: var(--b2); } }
+</style>

@@ -5,9 +5,9 @@
 Site, diş tedavisinin hastaya tablet üzerinden, başlamadan önce gösterilmesi fikrini anlatır.
 
 ## Sayfalar (Türkçe)
-- [Ana sayfa](https://azi-klinik.vercel.app/): tablette tedavi planı, diş haritası, tedaviler, ilk ziyaret
-- [Şeffaf plak tedavisi](https://azi-klinik.vercel.app/tedaviler/seffaf-plak): kimlere uygun, adımlar, sık sorulanlar
-- [Akıllı klinik](https://azi-klinik.vercel.app/akilli-klinik): tedavi planının içeriği, araçlar, hasta verisi
+- [Ana sayfa](https://azi-klinik.vercel.app/): hızlı randevu, diş haritası, tedavilerin süresi ve hissi, çene kesiti, ilk ziyaret
+- [Şeffaf plak tedavisi](https://azi-klinik.vercel.app/tedaviler/seffaf-plak): plak plak ilerleme çizimi, kimlere uygun, adımlar, tel ile karşılaştırma, sık sorulanlar
+- [Akıllı klinik](https://azi-klinik.vercel.app/akilli-klinik): örnek tedavi planı, araçlar, hasta verisi
 - [İletişim](https://azi-klinik.vercel.app/iletisim): örnek randevu formu, form hiçbir yere gönderilmez
 
 ## Pages (English)
