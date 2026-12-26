@@ -161,6 +161,24 @@ async function kaydirma() {
     await ctx.close();
   })));
 }
+// İlk ziyaret sahnesi: dört adım sırayla öne çıkar, tarama dişin içini açar, sonuç en sonda gelir.
+async function ziyaret() {
+  await Promise.all([390, 1440].flatMap((w) => ['no-preference', 'reduce'].map(async (reducedMotion) => {
+    const ctx = await tarayici.newContext({ viewport: { width: w, height: w < 768 ? 844 : 900 }, reducedMotion });
+    const s = await ctx.newPage(); await s.goto(kok + '/', { waitUntil: 'load' });
+    const r = await s.evaluate(async () => {
+      const z = document.querySelector('.ziyaret'), o = (q) => [...z.querySelectorAll(q)].map((e) => +getComputedStyle(e).opacity), l = [];
+      for (const p of [.05, .4, .65, .97]) { scrollTo({ top: z.getBoundingClientRect().top + scrollY + p * Math.max(z.offsetHeight - innerHeight, 0), behavior: 'instant' }); await new Promise((c) => requestAnimationFrame(() => requestAnimationFrame(c))); l.push({ li: o('li'), sonuc: o('.sonuc')[0], ic: [...z.querySelectorAll('li, h2')].every((e) => +getComputedStyle(e).opacity < .1 || (e.getBoundingClientRect().bottom <= innerHeight && e.getBoundingClientRect().top >= 72)) }); }
+      return l;
+    });
+    if (reducedMotion === 'reduce') bekle(r.every((x) => x.li.every((y) => y === 1)), `ziyaret @${w}: hareket azaltılınca adımlar soluk`);
+    else {
+      bekle(r.every((x, i) => x.li[i] === 1 && x.li.filter((y) => y === 1).length === 1), `ziyaret @${w}: adım sırası yanlış ${JSON.stringify(r.map((x) => x.li))}`);
+      bekle(r[2].sonuc === 0 && r[3].sonuc === 1, `ziyaret @${w}: sonuç zamansız`); bekle(r.every((x) => x.ic), `ziyaret @${w}: yazı ekrandan taşıyor`);
+    }
+    await ctx.close();
+  })));
+}
 // Pencere masaüstünden mobile daralınca kapalı menü görünmemeli; düğmeyle açılırken geçiş sürmeli.
 async function daralma() {
   const ctx = await tarayici.newContext({ viewport: { width: 1440, height: 844 } });
@@ -175,7 +193,7 @@ async function daralma() {
   await boyut(390); bekle(await saydamlik() === 0, 'menü kullanıldıktan sonra daralınca yanıp sönüyor');
   await ctx.close();
 }
-await Promise.all([davranis(), daralma(), acilirListe(), kaydirma(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
+await Promise.all([davranis(), daralma(), acilirListe(), kaydirma(), ziyaret(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
 for (let i = 5; i < sayfalar.length; i += 6) await Promise.all(sayfalar.slice(i, i + 6).map(sayfaDenetle));
 await tarayici.close(); yerel?.kapat();
 console.log(`${denetim} denetim, ${hatalar.length} hata`);

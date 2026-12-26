@@ -6,7 +6,7 @@ import HizliRandevu from '../components/HizliRandevu.astro';
 import PlanDemo from '../components/PlanDemo.astro';
 import CeneKesiti from '../components/CeneKesiti.astro';
 import Button from '../components/Button.astro';
-import Steps from '../components/Steps.astro';
+import IlkZiyaret from '../components/IlkZiyaret.astro';
 import Cta from '../components/Cta.astro';
 import { metin, yollar } from '../i18n';
 import plak from '../assets/plak-eldiven.jpg';
@@ -16,6 +16,7 @@ const m = metin[dil], t = m.home;
 <Base dil={dil} sayfa="home" title={t.title} desc={t.desc}>
   <Slider dil={dil} />
   <HizliRandevu dil={dil} />
+  <IlkZiyaret dil={dil} />
   <section class="bolum kap">
     <div class="bas"><h2>{t.planB}</h2><p class="giris">{t.planM}</p></div>
     <PlanDemo dil={dil} />
@@ -37,11 +38,10 @@ const m = metin[dil], t = m.home;
     </div>
     <CeneKesiti dil={dil} />
   </section>
-  <section class="bolum kap"><h2 class="tek">{t.ziyB}</h2><Steps adimlar={t.ziyaret} /></section>
   <Cta dil={dil} baslik={t.ctaB} yazi={t.ctaM} />
 </Base>
 <style>
-  h2 { margin: 0 0 var(--b2); } .tek { margin-bottom: var(--b6); }
+  h2 { margin: 0 0 var(--b2); }
   .bas { margin-bottom: var(--b4); }
   .ted { background: var(--skala-1); }
   .ust-bolum { padding-block: var(--bolum) var(--b3); }

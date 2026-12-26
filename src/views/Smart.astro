@@ -8,6 +8,7 @@ import tablet from '../assets/tablet-goruntu.jpg';
 import oda from '../assets/klinik-odasi.jpg';
 const { dil } = Astro.props;
 const t = metin[dil].smart;
+const kelime = t.veriM.split(' '); // kaydırdıkça kelime kelime aydınlanır
 ---
 <Base dil={dil} sayfa="smart" title={t.title} desc={t.desc}>
   <section class="kap tepe">
@@ -25,7 +26,7 @@ const t = metin[dil].smart;
       <Image src={oda} alt={t.alt2} class="foto" widths={[400, 640, 900]} sizes="(min-width: 64rem) 590px, 94vw" quality={62} />
     </div>
   </section>
-  <section class="veri bolum"><div class="kap"><h2>{t.veriB}</h2><p>{t.veriM}</p></div></section>
+  <section class="veri bolum"><div class="kap"><h2>{t.veriB}</h2><p class="aydinlan" style={`--n:${kelime.length}`}>{kelime.map((k, i) => <span style={`--i:${i}`}>{k} </span>)}</p></div></section>
   <Cta dil={dil} baslik={t.ctaB} yazi={t.ctaM} />
 </Base>
 <style>
@@ -41,7 +42,7 @@ const t = metin[dil].smart;
   .arac .foto { aspect-ratio: 3 / 2; }
   article { padding-block: var(--b3); border-top: 1.5px solid var(--cizgi); }
   article h3 { margin: 0 0 var(--b1); } article p { margin: 0; max-width: 52ch; }
-  .veri { background: var(--skala-1); } .veri p { margin: 0; max-width: 62ch; }
+  .veri { background: var(--skala-1); } .veri p { margin: 0; max-width: 34ch; font: var(--h3); }
   @media (min-width: 48rem) { dl { grid-template-columns: 1fr 1fr; } .tepe .foto { aspect-ratio: 2 / 1; } }
   @media (min-width: 64rem) {
     .tepe { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--aralik); padding-top: var(--b8); align-items: end; }

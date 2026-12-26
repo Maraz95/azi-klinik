@@ -71,6 +71,7 @@ const bas = [[0, 0, 0], [0, 1, 2], [1, -2, -4], [3, 4, 9], [-4, -9, -16], [6, 8,
       if (evre.textContent !== y) evre.textContent = y;
     }
     function oynat() {
+      birak();
       cancelAnimationFrame(kare);
       if (sakin.matches) { cubuk.value = '100'; return goster(100); }
       const ilk = performance.now();
@@ -81,8 +82,18 @@ const bas = [[0, 0, 0], [0, 1, 2], [1, -2, -4], [3, 4, 9], [-4, -9, -16], [6, 8,
       };
       kare = requestAnimationFrame(adim);
     }
-    cubuk.addEventListener('input', () => { cancelAnimationFrame(kare); goster(+cubuk.value); });
+    cubuk.addEventListener('input', () => { birak(); cancelAnimationFrame(kare); goster(+cubuk.value); });
     kok.querySelector('button')!.addEventListener('click', oynat);
+    // Bölüm ekrandan geçerken dişler kaydırmayla ilerler; ziyaretçi kaydırıcıya dokununca sıra ona geçer.
+    let elde = sakin.matches || +cubuk.value > 0;
+    const izle = () => {
+      if (elde) return;
+      const q = kok.querySelector('.ekran')!.getBoundingClientRect(), orta = (q.top + q.height / 2) / innerHeight;
+      const p = Math.min(Math.max((.75 - orta) / .5, 0), 1) * 100;
+      cubuk.value = String(p); goster(p);
+    };
+    const birak = () => { elde = true; removeEventListener('scroll', izle); evre.setAttribute('aria-live', 'polite'); };
+    if (!elde) { evre.setAttribute('aria-live', 'off'); addEventListener('scroll', izle, { passive: true }); }
     goster(+cubuk.value); // geri tuşuyla dönülünce tarayıcı eski değeri korur
   });
 </script>

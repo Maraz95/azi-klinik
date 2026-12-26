@@ -51,9 +51,10 @@
     "tedM": "Her tedavi aynı biçimde başlar: tarama yapılır, plan tablette anlatılır, karar size kalır.",
     "tedLink": "Tedaviyi inceleyin",
     "ziyB": "İlk ziyaretiniz nasıl geçer?",
+    "ziyA": "Azı dişi çizimi: diş taranınca içindeki çürük görünür, yeri işaretlenir ve dolgusu gösterilir",
     "ziyaret": [
       { "b": "Dinleriz", "m": "Şikâyetinizi ve varsa çekindiğiniz şeyleri konuşuruz." },
-      { "b": "Tararız", "m": "Küçük bir kamera dişlerinizi üç boyutlu görüntüler. Ölçü macunu gerekmez." },
+      { "b": "Tararız", "m": "Küçük bir kamera dişlerinizi üç boyutlu görüntüler. Dişin içi için gerekirse röntgen çekilir." },
       { "b": "Gösteririz", "m": "Görüntüyü tablette açar, seçenekleri yan yana anlatırız." },
       { "b": "Siz karar verirsiniz", "m": "Planı evde de okuyabilirsiniz. Aynı gün karar vermeniz beklenmez." }
     ],

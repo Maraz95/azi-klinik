@@ -17,6 +17,13 @@
     main .adimlar li:nth-child(2) { animation-range: entry 15% entry 115%; }
     main .adimlar li:nth-child(3) { animation-range: entry 30% entry 130%; }
     main .adimlar li:nth-child(4) { animation-range: entry 45% entry 145%; }
+    /* Okuma çizgisi: sayfanın ne kadarının geçildiğini gösterir */
+    @keyframes ilerle { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .ust::before { animation: ilerle var(--duz) both; animation-timeline: scroll(root); }
+    /* Kelime kelime aydınlanan paragraf */
+    @keyframes aydinlat { from { opacity: .3; } to { opacity: 1; } }
+    main .aydinlan { view-timeline: --yazi; }
+    main .aydinlan span { animation: aydinlat var(--duz) both; animation-timeline: --yazi; animation-range: cover calc(12% + var(--i) / var(--n) * 28%) cover calc(18% + var(--i) / var(--n) * 28%); }
     /* Bölüm fotoğrafları çerçevesinden açılır */
     main .one > .foto, main .uygun > .foto, main .arac > .foto { animation: ac var(--duz) both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
     /* Diş haritası: dişler sırayla yerine oturur */

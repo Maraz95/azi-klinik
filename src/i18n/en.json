@@ -51,9 +51,10 @@
     "tedM": "Every treatment starts the same way: we scan, explain the plan on a tablet, and leave the decision to you.",
     "tedLink": "Explore the treatment",
     "ziyB": "What happens at your first visit?",
+    "ziyA": "Drawing of a molar: a scan reveals the decay inside, the spot is marked and the filling is shown",
     "ziyaret": [
       { "b": "We listen", "m": "We talk about your complaint and anything that worries you." },
-      { "b": "We scan", "m": "A small camera captures your teeth in 3D. No impression paste needed." },
+      { "b": "We scan", "m": "A small camera captures your teeth in 3D. An X-ray shows the inside if needed." },
       { "b": "We show", "m": "We open the images on a tablet and explain the options side by side." },
       { "b": "You decide", "m": "You can read the plan again at home. Nobody expects an answer the same day." }
     ],
