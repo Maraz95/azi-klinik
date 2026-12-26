@@ -58,7 +58,7 @@ const t = metin[dil];
     .menu.acik { visibility: visible; opacity: 1; transform: none; }
     nav a, summary { display: flex; align-items: center; min-height: 4rem; font: var(--h2); border-bottom: 1px solid var(--koyu-cizgi); }
     nav a[aria-current] { color: var(--skala-2); }
-    nav a[aria-current]::after { content: ''; width: 1rem; height: 1.375rem; margin-left: auto; border-radius: .1875rem .1875rem .5rem .5rem; background: var(--skala-2); }
+    nav a[aria-current]::after { content: ''; width: 1rem; height: 1.375rem; margin-left: auto; border-radius: var(--kose-isaret); background: var(--skala-2); }
     summary::after { margin-inline: auto .25rem; }
     .liste { padding-block: var(--b1); border-bottom: 1px solid var(--koyu-cizgi); }
     .liste a { min-height: 3rem; padding-left: var(--b2); font: var(--govde); border: 0; }
@@ -72,10 +72,10 @@ const t = metin[dil];
     .menu { flex: 1; justify-content: space-between; padding-left: var(--b8); }
     .yan { gap: var(--b1); }
     nav > ul { gap: var(--b1); }
-    nav a, summary { display: flex; align-items: center; min-height: 4.5rem; padding-inline: .875rem; font: 500 1rem/1.5 var(--font-govde); box-shadow: inset 0 0 0 var(--kobalt); transition: box-shadow .2s; }
+    nav a, summary { display: flex; align-items: center; min-height: 4.5rem; padding-inline: .875rem; font: var(--menu); box-shadow: inset 0 0 0 var(--kobalt); transition: box-shadow .2s; }
     nav a:hover, summary:hover { box-shadow: inset 0 -3px 0 var(--skala-3); }
     nav a[aria-current], .burada { font-weight: 700; box-shadow: inset 0 -3px 0 var(--kobalt); }
-    .liste { position: absolute; top: calc(100% + .5rem); left: 0; width: 15rem; padding: var(--b1); border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); box-shadow: 0 1rem 2.5rem rgb(20 33 61 / .14); }
+    .liste { position: absolute; top: calc(100% + .5rem); left: 0; width: 15rem; padding: var(--b1); border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); box-shadow: var(--golge); }
     .liste a { min-height: 2.75rem; border-radius: var(--kose-kucuk); } .liste a, .liste a:hover, .liste a[aria-current] { box-shadow: none; }
     .liste a:hover { background: var(--mine); } .liste a[aria-current] { background: var(--skala-1); }
   }

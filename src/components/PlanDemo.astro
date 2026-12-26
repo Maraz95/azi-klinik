@@ -40,7 +40,7 @@ const t = metin[dil];
   label:has(:checked) { background: var(--kobalt); border-color: var(--kobalt); color: var(--beyaz); }
   label:has(:focus-visible) { outline: 3px solid var(--kobalt); outline-offset: 3px; }
   input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
-  .ekran { display: grid; gap: var(--b4) var(--b6); background: var(--murekkep); color: var(--beyaz); border-radius: 1.25rem; padding: var(--b4) var(--b3) var(--b3); }
+  .ekran { display: grid; gap: var(--b4) var(--b6); background: var(--murekkep); color: var(--beyaz); border-radius: var(--kose-buyuk); padding: var(--b4) var(--b3) var(--b3); }
   .ekran :global(.harita) { max-width: 30rem; margin-inline: auto; }
   .aciklama { display: grid; }
   .aciklama > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s; }
@@ -56,7 +56,7 @@ const t = metin[dil];
   @media (min-width: 64rem) {
     .plan { grid-template-columns: repeat(12, 1fr); }
     fieldset { grid-column: 1 / 4; grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); align-content: stretch; }
-    label { padding-inline: 1.25rem; font-size: 1.125rem; }
+    label { padding-inline: 1.25rem; font-size: inherit; }
     .ekran { grid-column: 4 / 13; grid-template-columns: 1.35fr 1fr; align-items: center; padding: var(--b6); }
     .plan-not { margin-left: calc(25% + var(--aralik) / 4); }
   }
