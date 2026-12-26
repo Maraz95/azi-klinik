@@ -8,7 +8,7 @@ p, dd, li { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 ::selection { background: var(--skala-3); color: var(--murekkep); }
 :focus-visible { outline: 3px solid var(--kobalt); outline-offset: 3px; border-radius: 4px; }
-.cta :focus-visible, .soz :focus-visible, .alt :focus-visible, .menu.acik :focus-visible { outline-color: var(--skala-2); }
+.cta :focus-visible, .alt :focus-visible, .menu.acik :focus-visible { outline-color: var(--skala-2); }
 main { overflow-x: clip; }
 main:focus { outline: none; }
 .kap { width: 100%; max-width: calc(var(--icerik) + 2 * var(--kenar)); margin-inline: auto; padding-inline: var(--kenar); }

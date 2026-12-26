@@ -67,14 +67,6 @@
     "planNot": "This is general information. Your own plan comes out of the check-up.",
     "kesitB": "What happens inside the tooth?",
     "kesitM": "In this cross-section of the jaw, blue marks the spot being treated.",
-    "sozB": "Raise your hand and we stop",
-    "sozM": "Being nervous about the dentist is very common. It can be the first thing you tell us.",
-    "sozA": "Dentist and patient smiling and talking face to face in the treatment room",
-    "soz": [
-      { "b": "We tell you first", "m": "Before each step we explain what we will do and what you will feel." },
-      { "b": "You can ask for a break", "m": "We pause even in the middle of treatment. You don’t have to say why." },
-      { "b": "Day one can be just a talk", "m": "If you don’t feel ready, we do no treatment at the first visit." }
-    ],
     "tedDetay": "See the stages",
     "k1b": "Sample plan",
     "k1m": "Root canal, three visits",

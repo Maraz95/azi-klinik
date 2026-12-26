@@ -10,7 +10,6 @@ import Steps from '../components/Steps.astro';
 import Cta from '../components/Cta.astro';
 import { metin, yollar } from '../i18n';
 import plak from '../assets/plak-eldiven.jpg';
-import konusma from '../assets/klinik-konusma.jpg';
 const { dil } = Astro.props;
 const m = metin[dil], t = m.home;
 ---
@@ -38,13 +37,6 @@ const m = metin[dil], t = m.home;
     </div>
     <CeneKesiti dil={dil} />
   </section>
-  <section class="soz">
-    <Image src={konusma} alt={t.sozA} class="soz-foto" widths={[400, 720, 1000, 1400]} sizes="(min-width: 64rem) 50vw, 100vw" quality={62} />
-    <div class="soz-yazi">
-      <h2>{t.sozB}</h2><p>{t.sozM}</p>
-      <dl>{t.soz.map((x) => <div><dt>{x.b}</dt><dd>{x.m}</dd></div>)}</dl>
-    </div>
-  </section>
   <section class="bolum kap"><h2 class="tek">{t.ziyB}</h2><Steps adimlar={t.ziyaret} /></section>
   <Cta dil={dil} baslik={t.ctaB} yazi={t.ctaM} />
 </Base>
@@ -60,20 +52,11 @@ const m = metin[dil], t = m.home;
   .one ul { margin: 0 0 var(--b3); padding: 0; list-style: none; }
   .one li { padding-block: .75rem; border-top: 1.5px solid var(--skala-3); }
   .kesit-bas { margin: var(--bolum) 0 0; }
-  .soz { display: grid; background: var(--murekkep); color: var(--beyaz); }
-  .soz-foto { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; aspect-ratio: 4 / 3; }
-  .soz-yazi { padding: var(--b6) var(--kenar) var(--b8); }
-  .soz h2 { font: var(--h1); } .soz p { margin: 0 0 var(--b4); max-width: 40ch; }
-  .soz dl { margin: 0; } .soz dl div { padding-block: var(--b2); border-top: 1px solid var(--koyu-cizgi); }
-  .soz dt { font: var(--h3); } .soz dd { margin: .25rem 0 0; color: var(--koyu-yazi); max-width: 46ch; }
   @media (min-width: 64rem) {
     .bas { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--aralik); align-items: end; margin-bottom: var(--b6); }
     .bas h2 { grid-column: 1 / 7; margin: 0; } .bas p { grid-column: 7 / 13; }
     .kesit-bas { margin: var(--bolum) 0 0; }
     .one { grid-template-columns: repeat(12, 1fr); align-items: center; }
     .one .foto { grid-column: 1 / 8; } .one > div { grid-column: 8 / 13; padding-left: var(--b4); }
-    .soz { grid-template-columns: 1fr 1fr; }
-    .soz-foto { aspect-ratio: auto; min-height: 44rem; }
-    .soz-yazi { align-self: center; max-width: calc(var(--icerik) / 2 + var(--kenar)); padding: var(--b12) var(--kenar) var(--b12) var(--b8); }
   }
 </style>

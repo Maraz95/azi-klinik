@@ -141,7 +141,7 @@ async function acilirListe() {
 }
 // Kaydırma animasyonları: bölüm ekrana gelince içerik tam görünür, hareketi azalt açıkken hiç çalışmaz.
 async function kaydirma() {
-  const ogeler = 'main .bas, main .adimlar li, main .soz-yazi dl div, main .plan .dis, main .iki li, main .diger li, main tbody tr, main .arac article, main .tablet li';
+  const ogeler = 'main .bas, main .adimlar li, main .plan .dis, main .iki li, main .diger li, main tbody tr, main .arac article, main .tablet li';
   await Promise.all(['/', '/tedaviler/seffaf-plak', '/tedaviler/implant', '/akilli-klinik'].flatMap((yol) => [390, 1440].map(async (w) => {
     const ctx = await tarayici.newContext({ viewport: { width: w, height: w < 768 ? 844 : 900 } });
     const s = await ctx.newPage(); await s.goto(kok + yol, { waitUntil: 'load' });
@@ -154,7 +154,7 @@ async function kaydirma() {
     }, ogeler);
     bekle(!r.soluk.length, `${yol} @${w}: ekranın ortasında soluk kalan ${r.soluk}`); bekle(r.tasma <= 0, `${yol} @${w}: animasyonda taşma`);
     bekle(!r.n || r.gizliydi > 0, `${yol} @${w}: kaydırma animasyonu çalışmıyor`);
-    const bagsiz = await s.evaluate(() => ['.dolan', '.vidali', '.soz-foto', '.one > .foto', '.uygun > .foto', '.arac > .foto'].filter((q) => { const e = document.querySelector('main ' + q); return e && getComputedStyle(e).animationTimeline === 'auto'; }));
+    const bagsiz = await s.evaluate(() => ['.dolan', '.vidali', '.one > .foto', '.uygun > .foto', '.arac > .foto'].filter((q) => { const e = document.querySelector('main ' + q); return e && getComputedStyle(e).animationTimeline === 'auto'; }));
     bekle(!bagsiz.length, `${yol} @${w}: kaydırmaya bağlanmayan ${bagsiz}`);
     await s.emulateMedia({ reducedMotion: 'reduce' });
     bekle(await s.evaluate(() => { scrollTo(0, 0); return document.getAnimations().length; }) === 0, `${yol} @${w}: hareketi azalt açıkken animasyon var`);

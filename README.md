@@ -48,7 +48,6 @@ Hepsi Unsplash lisansıyla kullanıldı.
 | `tarayici.jpg` | Quang Tri NGUYEN | https://unsplash.com/photos/ER1vKAWRqns |
 | `seffaf-plak.jpg` | TDG Philippines | https://unsplash.com/photos/uTUsnv_UCSQ |
 | `plak-eldiven.jpg` | Katarzyna Zygnerska | https://unsplash.com/photos/Mv7xZmOgrQk |
-| `klinik-konusma.jpg` | TDG Philippines | https://unsplash.com/photos/Bg81yWKZlMg |
 | `klinik-odasi.jpg` | Kari Bjorn Photography | https://unsplash.com/photos/Fdku_oMrDvk |
 
 ## Yapay zekâ kullanımı

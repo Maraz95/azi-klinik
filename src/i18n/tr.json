@@ -67,14 +67,6 @@
     "planNot": "Bilgiler geneldir. Sizin planınız muayenede çıkar.",
     "kesitB": "Dişin içinde ne oluyor?",
     "kesitM": "Çene kesitinde mavi görünen yer, tedavinin yapıldığı yerdir.",
-    "sozB": "Elinizi kaldırın, dururuz",
-    "sozM": "Diş hekiminden çekinmek çok yaygındır. Randevuda ilk cümleniz bu olabilir.",
-    "sozA": "Muayene odasında karşılıklı konuşup gülümseyen hekim ve hasta",
-    "soz": [
-      { "b": "Önce söyleriz", "m": "Her adımdan önce ne yapacağımızı ve ne hissedeceğinizi anlatırız." },
-      { "b": "Mola isteyebilirsiniz", "m": "Tedavinin ortasında da ara veririz. Nedenini açıklamanız gerekmez." },
-      { "b": "İlk gün yalnızca konuşabiliriz", "m": "Hazır hissetmiyorsanız ilk randevuda işlem yapmayız." }
-    ],
     "tedDetay": "Aşamaları görün",
     "k1b": "Örnek plan",
     "k1m": "Kanal tedavisi, üç randevu",
