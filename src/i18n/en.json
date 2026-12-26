@@ -217,10 +217,11 @@
   "yok": {
     "title": "Page not found | Azı",
     "desc": "The page you are looking for could not be found.",
-    "h1": "This tooth is missing",
+    "h1": "We scanned, nothing here",
     "m": "The page has moved or never existed. You can carry on from the home page.",
     "link": "Back to the home page",
-    "harita": "Tooth map with one tooth missing"
+    "harita": "X-ray of the gap between two teeth: 404 is written where the tooth should be",
+    "tekrar": "Scan again"
   },
   "sayfa": {
     "asamaB": "Inside the tooth, step by step",

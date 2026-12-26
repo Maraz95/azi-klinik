@@ -217,10 +217,11 @@
   "yok": {
     "title": "Sayfa bulunamadı | Azı",
     "desc": "Aradığınız sayfa bulunamadı.",
-    "h1": "Bu diş eksik",
+    "h1": "Taradık, burada bir şey yok",
     "m": "Aradığınız sayfa taşınmış ya da hiç var olmamış. Ana sayfadan devam edebilirsiniz.",
     "link": "Ana sayfaya dön",
-    "harita": "Bir dişi eksik diş haritası"
+    "harita": "İki diş arasındaki boşluğun röntgeni: diş yerine 404 yazıyor",
+    "tekrar": "Yeniden tarayın"
   },
   "sayfa": {
     "asamaB": "Dişin içinde adım adım",

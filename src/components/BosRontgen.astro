@@ -1,0 +1,41 @@
+---
+// 404 çizimi: ışık soldan sağa geçer, dişlerin içi görünür; ortadaki diş yerine 404 çıkar.
+// Hareketi azalt açıksa taranmış hâli durur.
+import { azi, kanal } from '../lib/kesit';
+const { etiket, tekrar } = Astro.props;
+const yer = [82, 478];
+---
+<div class="film">
+  <svg viewBox="0 0 560 350" role="img" aria-label={etiket}>
+    <g class="once"><rect width="560" height="350" />{yer.map((x) => <path class="mine" d={azi} transform={`translate(${x} 0)`} />)}<path class="bosluk" d={azi} transform="translate(280 0)" /></g>
+    <g class="sonra"><rect width="560" height="350" />{yer.map((x) => <g transform={`translate(${x} 0)`}><path class="ic" d={azi} /><path class="sinir" d={kanal} /></g>)}<text x="280" y="226" text-anchor="middle">404</text></g>
+    <g class="isik"><rect x="-34" width="34" height="350" /><path d="M0 0V350" /></g>
+  </svg>
+  <button class="btn" type="button" data-tara>{tekrar}</button>
+</div>
+<style>
+  .film { padding: var(--b3); border-radius: var(--kose-buyuk); background: var(--murekkep); }
+  svg { display: block; width: 100%; overflow: hidden; }
+  .once { opacity: 0; } .once rect, .sonra rect { fill: none; }
+  .mine { fill: var(--dis); } .bosluk { fill: none; stroke: var(--koyu-yazi); stroke-width: 2.5; stroke-dasharray: 8 8; }
+  .ic { fill: var(--koyu-cizgi); stroke: var(--koyu-yazi); stroke-width: 2.5; } .sinir { fill: var(--koyu-yazi); fill-opacity: .55; }
+  text { fill: var(--beyaz); font: 700 126px var(--font-baslik); letter-spacing: -.04em; }
+  .isik { opacity: 0; } .isik rect { fill: var(--kobalt); fill-opacity: .5; } .isik path { stroke: var(--beyaz); stroke-width: 3; }
+  .btn { display: none; margin-top: var(--b2); border-color: var(--koyu-yazi); background: none; color: var(--beyaz); }
+  .btn:hover { background: var(--beyaz); color: var(--murekkep); } .btn:focus-visible { outline-color: var(--skala-2); }
+  @media (min-width: 64rem) { .film { padding: var(--b4); } }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sil { from { clip-path: inset(0); opacity: 1; } to { clip-path: inset(0 0 0 100%); opacity: 1; } }
+    @keyframes ac { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    @keyframes gec { from { transform: translateX(0); opacity: 0; } 4%, 96% { opacity: 1; } to { transform: translateX(594px); opacity: 0; } }
+    .once { animation: sil 2.2s var(--duz) .7s both; }
+    .sonra { animation: ac 2.2s var(--duz) .7s both; }
+    .isik { animation: gec 2.333s var(--duz) .7s both; }
+    .btn { display: inline-flex; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-tara]').forEach((d) => d.addEventListener('click', () => {
+    d.previousElementSibling!.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); });
+  }));
+</script>

@@ -2,7 +2,7 @@
 // Tek 404 dosyası iki dili de taşır: /en ile başlayan adreste İngilizcesi gösterilir.
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
-import ToothChart from '../components/ToothChart.astro';
+import BosRontgen from '../components/BosRontgen.astro';
 import { metin, yollar, tedaviler, tedaviSayfa } from '../i18n';
 const diller = ['tr', 'en'] as const;
 const adlar = { ...metin.en.nav, ...Object.fromEntries(tedaviler.map((k) => [tedaviSayfa[k], metin.en.tedavi[k].ad])) };
@@ -14,7 +14,7 @@ const bilgi = [c.saatB, ...c.saat, c.adresB, c.adres];
     const t = metin[d].yok;
     return (
       <section class="kap yok-sayfa" lang={d} data-dil={d} data-title={t.title} hidden={d === 'en'}>
-        <div class="harita-kap"><ToothChart etiket={t.harita} eksik={8} /></div>
+        <div class="harita-kap"><BosRontgen etiket={t.harita} tekrar={t.tekrar} /></div>
         <div><h1>{t.h1}</h1><p>{t.m}</p><Button href={yollar.home[d]}>{t.link}</Button></div>
       </section>
     );
@@ -23,9 +23,9 @@ const bilgi = [c.saatB, ...c.saat, c.adresB, c.adres];
 <style>
   .yok-sayfa { display: grid; gap: var(--b4) var(--aralik); padding-block: var(--b6) var(--b12); }
   .yok-sayfa[hidden] { display: none; }
-  .harita-kap { width: 100%; max-width: 30rem; }
+  .harita-kap { width: 100%; max-width: 40rem; }
   h1 { margin: 0 0 var(--b2); } p { margin: 0 0 var(--b3); max-width: 44ch; }
-  @media (min-width: 64rem) { .yok-sayfa { grid-template-columns: repeat(12, 1fr); align-items: center; padding-block: var(--b12); } .yok-sayfa > div { grid-column: 1 / 6; } .yok-sayfa > .harita-kap { grid-column: 7 / 13; order: 2; justify-self: end; } }
+  @media (min-width: 64rem) { .yok-sayfa { grid-template-columns: repeat(12, 1fr); align-items: center; padding-block: var(--b12); } .yok-sayfa > div { grid-column: 1 / 6; } .yok-sayfa > .harita-kap { grid-column: 6 / 13; order: 2; justify-self: end; } }
 </style>
 <script is:inline define:vars={{ genel: metin.en.genel, adlar, bilgi, yol: yollar }}>
   if (/^\/en(\/|$)/.test(location.pathname)) {

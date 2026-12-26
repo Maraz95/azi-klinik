@@ -179,6 +179,25 @@ async function ziyaret() {
     await ctx.close();
   })));
 }
+// 404 röntgeni: tarama bitince 404 görünür, düğme yeniden başlatır; hareket azaltılınca durağan ve düğmesizdir.
+async function rontgen404() {
+  await Promise.all(['/olmayan-sayfa', '/en/missing-page'].flatMap((yol) => ['no-preference', 'reduce'].map(async (reducedMotion) => {
+    const ctx = await tarayici.newContext({ viewport: { width: 768, height: 1024 }, reducedMotion });
+    const s = await ctx.newPage(); await s.goto(kok + yol, { waitUntil: 'load' });
+    const film = s.locator('.film:visible'), ad = `${yol} ${reducedMotion}`;
+    const calisan = () => film.evaluate((e) => e.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length);
+    bekle(await film.count() === 1, `${ad}: tek röntgen görünmeli`);
+    if (reducedMotion === 'reduce') bekle(await calisan() === 0 && !(await film.locator('[data-tara]').isVisible()), `${ad}: hareket azaltılınca tarama durmalı`);
+    else {
+      await film.evaluate((e) => Promise.all(e.getAnimations({ subtree: true }).map((a) => a.finished)));
+      bekle(await calisan() === 0, `${ad}: tarama bitmedi`); await film.locator('[data-tara]').click(); bekle(await calisan() >= 3, `${ad}: yeniden tarama başlamadı`);
+      await film.evaluate((e) => e.getAnimations({ subtree: true }).forEach((a) => a.finish()));
+    }
+    const g = await film.evaluate((e) => ({ clip: getComputedStyle(e.querySelector('.sonra')).clipPath, once: getComputedStyle(e.querySelector('.once')).clipPath, op: getComputedStyle(e.querySelector('.once')).opacity }));
+    bekle((g.clip === 'none' || /^inset\((0(px|%)? ?)+\)$/.test(g.clip)) && (g.op === '0' || g.once.includes('100%')), `${ad}: sonunda 404 görünmüyor ${JSON.stringify(g)}`);
+    await ctx.close();
+  })));
+}
 // Pencere masaüstünden mobile daralınca kapalı menü görünmemeli; düğmeyle açılırken geçiş sürmeli.
 async function daralma() {
   const ctx = await tarayici.newContext({ viewport: { width: 1440, height: 844 } });
@@ -194,7 +213,7 @@ async function daralma() {
   await boyut(390); bekle(await saydamlik() === 0, 'menü kullanıldıktan sonra daralınca yanıp sönüyor');
   await ctx.close();
 }
-await Promise.all([davranis(), daralma(), acilirListe(), kaydirma(), ziyaret(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
+await Promise.all([davranis(), daralma(), acilirListe(), kaydirma(), ziyaret(), rontgen404(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
 for (let i = 5; i < sayfalar.length; i += 6) await Promise.all(sayfalar.slice(i, i + 6).map(sayfaDenetle));
 await tarayici.close(); yerel?.kapat();
 console.log(`${denetim} denetim, ${hatalar.length} hata`);
