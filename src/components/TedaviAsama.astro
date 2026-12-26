@@ -55,15 +55,15 @@ const oyuk = 'M4 30H57V120C36 114 12 86 4 30Z';
   .cizim { overflow: hidden; border-radius: var(--kose); background: var(--skala-2); }
   svg { display: block; width: 100%; }
   .not { margin: 0; padding: .5rem var(--b2) .75rem; font: var(--kucuk); }
-  .hava { fill: var(--beyaz); } .et { fill: var(--dis-eti); }
-  .komsu { fill: var(--skala-1); stroke: var(--skala-3); stroke-width: 2; }
-  .dis { fill: var(--beyaz); stroke: var(--murekkep); stroke-width: 2.5; stroke-linejoin: round; }
+  .hava { fill: var(--mine); } .et { fill: var(--dis-eti); }
+  .komsu { fill: var(--dis); stroke: var(--dis-cizgi); stroke-width: 2; }
+  .dis { fill: var(--dis); stroke: var(--murekkep); stroke-width: 2.5; stroke-linejoin: round; }
   .cevre { fill: none; stroke: var(--murekkep); stroke-width: 2.5; stroke-linejoin: round; }
   .yok { fill: none; stroke: var(--murekkep); stroke-width: 2.5; stroke-dasharray: 7 7; }
   .olcu, .egir, .sinir { fill: none; stroke: var(--kobalt); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
   .egir { stroke-width: 3; } .sinir { stroke-width: 2.5; stroke-dasharray: 5 7; }
   .is { fill: var(--kobalt); } .iltihap { fill: var(--dis-eti); stroke: var(--hata); stroke-width: 2; }
-  .curuk { fill: var(--gri); } .bos { fill: var(--skala-2); stroke: var(--kobalt); stroke-width: 2; } .agiz { fill: var(--beyaz); } .dolu { fill: var(--skala-3); }
+  .curuk { fill: var(--gri); } .bos { fill: var(--mine); stroke: var(--kobalt); stroke-width: 2; } .agiz { fill: var(--mine); } .dolu { fill: var(--dis-cizgi); }
   .kat { fill: none; stroke: var(--beyaz); stroke-width: 2.5; }
   .govde { fill: var(--gri); } .yiv { stroke: var(--gri); stroke-width: 9; stroke-linecap: round; }
   [data-a] { opacity: 0; transition: opacity .35s; }
@@ -77,11 +77,11 @@ const oyuk = 'M4 30H57V120C36 114 12 86 4 30Z';
   label:has(:checked) { background: var(--kobalt); border-color: var(--kobalt); color: var(--beyaz); }
   label:has(:focus-visible) { outline: 3px solid var(--kobalt); outline-offset: 3px; }
   input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .no { display: grid; place-items: center; width: 2.25rem; height: 2.875rem; border-radius: var(--kose-dis); background: var(--skala-2); color: var(--murekkep); font-weight: 700; }
+  .no { display: grid; place-items: center; width: 2.25rem; height: 2.875rem; border-radius: var(--kose-dis); background: var(--dis); box-shadow: inset 0 0 0 1.5px var(--dis-cizgi); color: var(--murekkep); font-weight: 700; }
   b { display: block; font: var(--h3); } .m { display: block; margin-top: .125rem; font: var(--kucuk); }
   /* Telefonda aşama seçilirken çizim görünür kalır */
   @media (max-width: 63.99rem) and (min-height: 44rem) { .cizim { position: sticky; top: 5rem; z-index: 1; box-shadow: 0 .5rem 0 var(--skala-1); } .not { display: none; } }
-  @media (max-width: 63.99rem) { svg { max-height: 38svh; background: linear-gradient(var(--beyaz) 45%, var(--skala-2) 0); } }
+  @media (max-width: 63.99rem) { svg { max-height: 38svh; background: linear-gradient(var(--mine) 45%, var(--skala-2) 0); } }
   @media (min-width: 64rem) {
     .asamalar { grid-template-columns: repeat(12, 1fr); gap: var(--b6) var(--aralik); }
     .bas { grid-column: 1 / -1; } .cizim { grid-column: 1 / 8; } fieldset { grid-column: 8 / 13; align-content: stretch; }

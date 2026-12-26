@@ -58,10 +58,9 @@ const slaytlar = [
   .baslik { font: var(--h1); margin: 0; }
   .yazi > p { margin: var(--b2) 0 var(--b3); max-width: 44ch; }
   .skala { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--b1); margin-top: var(--b3); }
-  .skala button { min-height: 4rem; padding: .5rem; border: 0; border-radius: var(--kose-dis); background: var(--ton); color: var(--murekkep); font: var(--sekme); cursor: pointer; transition: background-color .25s, color .25s, transform .4s var(--yumusak); }
-  .skala button:nth-child(1) { --ton: var(--skala-1); } .skala button:nth-child(2) { --ton: var(--skala-2); } .skala button:nth-child(3) { --ton: var(--skala-3); }
+  .skala button { min-height: 4rem; padding: .5rem; border: 0; border-radius: var(--kose-dis); background: var(--dis); box-shadow: inset 0 0 0 1.5px var(--dis-cizgi); color: var(--murekkep); font: var(--sekme); cursor: pointer; transition: background-color .25s, color .25s, transform .4s var(--yumusak); }
   .skala button:hover { transform: translateY(.25rem); }
-  .skala button[aria-pressed='true'] { background: var(--murekkep); color: var(--beyaz); transform: translateY(.5rem); }
+  .skala button[aria-pressed='true'] { background: var(--murekkep); box-shadow: none; color: var(--beyaz); transform: translateY(.5rem); }
   @media (max-width: 23.99rem) { .mini { display: none; } .kart { padding: .5rem .75rem; } }
   @media (min-width: 48rem) { .slayt .foto { aspect-ratio: 16 / 9; } }
   @media (min-width: 64rem) {
