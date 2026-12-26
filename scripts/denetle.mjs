@@ -147,7 +147,7 @@ async function kaydirma() {
     const s = await ctx.newPage(); await s.goto(kok + yol, { waitUntil: 'load' });
     const r = await s.evaluate(async (sec) => {
       const kare = () => new Promise((c) => requestAnimationFrame(() => requestAnimationFrame(c)));
-      const e = [...document.querySelectorAll(sec)].filter((x) => x.getBoundingClientRect().width), soluk = new Set(); let gizliydi = 0;
+      const e = [...document.querySelectorAll(sec)].filter((x) => x.getBoundingClientRect().width), soluk = new Set(); let gizliydi = 0; await kare();
       gizliydi = e.filter((x) => +getComputedStyle(x).opacity < .5).length;
       for (const x of e) { x.scrollIntoView({ block: 'center', behavior: 'instant' }); await kare(); if (+getComputedStyle(x).opacity < .99) soluk.add(x.getAttribute('class') || x.tagName); }
       return { n: e.length, gizliydi, soluk: [...soluk], tasma: document.documentElement.scrollWidth - innerWidth };
@@ -187,8 +187,9 @@ async function daralma() {
   const saydamlik = () => s.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(+getComputedStyle(document.getElementById('menu')).opacity)))));
   const boyut = (w) => s.setViewportSize({ width: w, height: 844 });
   await boyut(390); bekle(await saydamlik() === 0, 'daralınca menü yanıp sönüyor');
-  await s.locator('.ham').click(); bekle(await saydamlik() < 1, 'menü açılırken geçiş yok');
-  await s.waitForTimeout(450); bekle(await saydamlik() === 1, 'menü açılmadı');
+  await s.evaluate(() => { window.gecis = []; document.getElementById('menu').addEventListener('transitionrun', (e) => gecis.push(e.propertyName)); });
+  await s.locator('.ham').click(); await s.waitForTimeout(450); bekle(await s.evaluate(() => gecis.includes('opacity')), 'menü açılırken geçiş yok');
+  bekle(await saydamlik() === 1, 'menü açılmadı');
   await boyut(1440); await s.waitForTimeout(100);
   await boyut(390); bekle(await saydamlik() === 0, 'menü kullanıldıktan sonra daralınca yanıp sönüyor');
   await ctx.close();
