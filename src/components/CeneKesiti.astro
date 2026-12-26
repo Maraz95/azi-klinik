@@ -21,9 +21,9 @@ const etler = (k: string) => (k === 'implant' ? [-8, 3] : k === 'dolgu' ? [0, 11
             <path class="et" d={et(etler(k))} />
             {komsu[k].map(([i, d]) => <path class="komsu" d={d} transform={`translate(${x(i)} 0)`} />)}
             <g transform={`translate(${x(1)} 0)`}>
-              {k === 'implant' && <><path class="is" d={vida} /><path class="dis-ac" d={yiv} /><path class="dis" d={tac} /></>}
-              {k === 'kanal' && <><path class="dis" d={azi} /><path class="is" d={kanal} /></>}
-              {k === 'dolgu' && <><clipPath id="on-dis"><path d={on} /></clipPath><path class="dis" d={on} /><path class="is" d="M2 30H70V122C40 118 12 88 2 30Z" clip-path="url(#on-dis)" /><path class="cevre" d={on} /></>}
+              {k === 'implant' && <><g class="vidali"><path class="is" d={vida} /><path class="dis-ac" d={yiv} /></g><path class="dis" d={tac} /></>}
+              {k === 'kanal' && <><path class="dis" d={azi} /><path class="is dolan" d={kanal} /></>}
+              {k === 'dolgu' && <><clipPath id="on-dis"><path d={on} /></clipPath><path class="dis" d={on} /><g clip-path="url(#on-dis)"><path class="is dolan" d="M2 30H70V122C40 118 12 88 2 30Z" /></g><path class="cevre" d={on} /></>}
             </g>
           </svg>
         </div>

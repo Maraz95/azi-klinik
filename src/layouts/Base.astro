@@ -2,7 +2,9 @@
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/figtree/wght.css';
 import '../styles/tokens.css';
+import tokens from '../styles/tokens.css?raw';
 import '../styles/global.css';
+import '../styles/hareket.css';
 import baslikFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import govdeFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import { metin, yollar } from '../i18n';
@@ -26,7 +28,7 @@ const semalar = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={desc} />
-    <meta name="theme-color" content="#f4f6f8" />
+    <meta name="theme-color" content={tokens.match(/--mine: (#\w+)/)![1]} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={baslikFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={govdeFont} as="font" type="font/woff2" crossorigin />

@@ -1,0 +1,33 @@
+/* Kaydırma animasyonları. Yalnızca CSS: sayfa kaydıkça ilerler, desteklemeyen tarayıcıda içerik olduğu gibi durur.
+   Hız eğrisi değişkenle yazılır: derleyici sabit değeri kısaltınca animation-timeline bozuluyor.
+   Hareketi azalt ayarı açıksa bu dosyadaki hiçbir kural çalışmaz. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes belir { from { opacity: 0; transform: translateY(2.5rem); } }
+    @keyframes ac { from { clip-path: inset(12% 6% 12% 6% round var(--kose)); } to { clip-path: inset(0 round var(--kose)); } }
+    @keyframes yakinlas { from { transform: scale(1.12); clip-path: inset(5.36%); } to { transform: scale(1); clip-path: inset(0); } }
+    @keyframes dis-gel { from { opacity: 0; transform: translateY(3rem) scale(.6); } }
+    @keyframes vidala { from { transform: translateY(-7rem); } }
+    @keyframes dol { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+    /* Başlıklar ve sıralı içerik alttan gelir */
+    main .bas, main h2.tek, main .adimlar li, main .soz-yazi dl div, main .iki li, main .diger li, main tbody tr,
+    main .arac article, main .plan > dl > div, main .tablet li {
+      animation: belir var(--yumusak) both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+    main .adimlar li:nth-child(2) { animation-range: entry 15% entry 115%; }
+    main .adimlar li:nth-child(3) { animation-range: entry 30% entry 130%; }
+    main .adimlar li:nth-child(4) { animation-range: entry 45% entry 145%; }
+    /* Bölüm fotoğrafları çerçevesinden açılır */
+    main .one > .foto, main .uygun > .foto, main .arac > .foto { animation: ac var(--duz) both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    main .soz { overflow: clip; }
+    main .soz-foto { animation: yakinlas var(--duz) both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
+    /* Diş haritası: dişler sırayla yerine oturur */
+    main .plan .harita { view-timeline: --harita; }
+    main .plan .harita .dis { transform-box: fill-box; transform-origin: center; animation: dis-gel var(--yumusak) both; animation-timeline: --harita; animation-range: entry calc(10% + var(--i) * 3%) entry calc(50% + var(--i) * 3%); }
+    /* Çene kesiti: vida kemiğe iner, kanal ve dolgu dolar */
+    main .cene .cizim { view-timeline: --kesit; }
+    main .cene .vidali { animation: vidala var(--duz) both; animation-timeline: --kesit; animation-range: entry 50% cover 55%; }
+    main .cene .dolan { transform-box: fill-box; animation: dol var(--duz) both; animation-timeline: --kesit; animation-range: entry 50% cover 55%; }
+  }
+}

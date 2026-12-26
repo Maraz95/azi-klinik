@@ -139,6 +139,28 @@ async function acilirListe() {
   bekle(await s.locator('.liste a[aria-current=page]').count() === 1, 'açık sayfa listede işaretli değil');
   await ctx.close();
 }
+// Kaydırma animasyonları: bölüm ekrana gelince içerik tam görünür, hareketi azalt açıkken hiç çalışmaz.
+async function kaydirma() {
+  const ogeler = 'main .bas, main .adimlar li, main .soz-yazi dl div, main .plan .dis, main .iki li, main .diger li, main tbody tr, main .arac article, main .tablet li';
+  await Promise.all(['/', '/tedaviler/seffaf-plak', '/tedaviler/implant', '/akilli-klinik'].flatMap((yol) => [390, 1440].map(async (w) => {
+    const ctx = await tarayici.newContext({ viewport: { width: w, height: w < 768 ? 844 : 900 } });
+    const s = await ctx.newPage(); await s.goto(kok + yol, { waitUntil: 'load' });
+    const r = await s.evaluate(async (sec) => {
+      const kare = () => new Promise((c) => requestAnimationFrame(() => requestAnimationFrame(c)));
+      const e = [...document.querySelectorAll(sec)].filter((x) => x.getBoundingClientRect().width), soluk = new Set(); let gizliydi = 0;
+      gizliydi = e.filter((x) => +getComputedStyle(x).opacity < .5).length;
+      for (const x of e) { x.scrollIntoView({ block: 'center', behavior: 'instant' }); await kare(); if (+getComputedStyle(x).opacity < .99) soluk.add(x.getAttribute('class') || x.tagName); }
+      return { n: e.length, gizliydi, soluk: [...soluk], tasma: document.documentElement.scrollWidth - innerWidth };
+    }, ogeler);
+    bekle(!r.soluk.length, `${yol} @${w}: ekranın ortasında soluk kalan ${r.soluk}`); bekle(r.tasma <= 0, `${yol} @${w}: animasyonda taşma`);
+    bekle(!r.n || r.gizliydi > 0, `${yol} @${w}: kaydırma animasyonu çalışmıyor`);
+    const bagsiz = await s.evaluate(() => ['.dolan', '.vidali', '.soz-foto', '.one > .foto', '.uygun > .foto', '.arac > .foto'].filter((q) => { const e = document.querySelector('main ' + q); return e && getComputedStyle(e).animationTimeline === 'auto'; }));
+    bekle(!bagsiz.length, `${yol} @${w}: kaydırmaya bağlanmayan ${bagsiz}`);
+    await s.emulateMedia({ reducedMotion: 'reduce' });
+    bekle(await s.evaluate(() => { scrollTo(0, 0); return document.getAnimations().length; }) === 0, `${yol} @${w}: hareketi azalt açıkken animasyon var`);
+    await ctx.close();
+  })));
+}
 // Pencere masaüstünden mobile daralınca kapalı menü görünmemeli; düğmeyle açılırken geçiş sürmeli.
 async function daralma() {
   const ctx = await tarayici.newContext({ viewport: { width: 1440, height: 844 } });
@@ -153,7 +175,7 @@ async function daralma() {
   await boyut(390); bekle(await saydamlik() === 0, 'menü kullanıldıktan sonra daralınca yanıp sönüyor');
   await ctx.close();
 }
-await Promise.all([davranis(), daralma(), acilirListe(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
+await Promise.all([davranis(), daralma(), acilirListe(), kaydirma(), ...sayfalar.slice(0, 5).map(sayfaDenetle)]);
 for (let i = 5; i < sayfalar.length; i += 6) await Promise.all(sayfalar.slice(i, i + 6).map(sayfaDenetle));
 await tarayici.close(); yerel?.kapat();
 console.log(`${denetim} denetim, ${hatalar.length} hata`);
